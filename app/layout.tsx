@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BWS IOT",
+  title: "Produção",
 };
 
 export default function RootLayout({
