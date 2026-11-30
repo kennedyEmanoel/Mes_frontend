@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { EDIT_ROLES } from "../lib/roles";
 import { SessionUser, UserRole } from "../types";
 
 function AdminIcon() {
@@ -84,12 +85,10 @@ function UserIcon() {
   );
 }
 
-const ADMIN_ROLES: UserRole[] = ["manager", "analyst", "admin"];
-
 function getNavItems(role: UserRole) {
   const items = [];
 
-  if (ADMIN_ROLES.includes(role)) {
+  if (EDIT_ROLES.includes(role)) {
     items.push({ label: "Admin", href: "/admin", icon: AdminIcon });
   }
 

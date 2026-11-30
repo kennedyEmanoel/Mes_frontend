@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ProductionOptions } from "../lib/api";
-import { BRANCH_OPTIONS } from "../lib/branches";
+import { useBranches } from "../lib/branches";
 import {
   DARK_STATUS_TEXT_CLASS,
   efficiency,
@@ -84,6 +84,7 @@ export function PanelHeader({
   fullscreen,
 }: PanelHeaderProps) {
   const user = usePanelUser();
+  const { branches } = useBranches("mine");
   const [products, setProducts] = useState<ProductionOptions["products"]>([]);
   const day = formatDay(date);
   const branchQuery = params.branchId ? `?branch_id=${params.branchId}` : "";
@@ -152,7 +153,7 @@ export function PanelHeader({
 
       {!fullscreen.isFullscreen && (
         <div className="flex flex-wrap items-center gap-4 border-t border-zinc-800 bg-zinc-950 px-5 py-2 text-sm text-zinc-300">
-          {user.role === "admin" && (
+          {branches.length > 1 && (
             <label className="flex items-center gap-2">
               Filial
               <select
@@ -162,12 +163,12 @@ export function PanelHeader({
                 }
                 className={CONTROL_CLASS}
               >
-                <option value="">Todas</option>
-                {BRANCH_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
+                {user.branchId === null && <option value="">Todas</option>}
+                {branches.map((branch) => (
+                <option key={branch.id} value={branch.id}>
+                  {branch.name}
+                </option>
+              ))}
               </select>
             </label>
           )}

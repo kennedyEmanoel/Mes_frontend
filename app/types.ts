@@ -1,4 +1,4 @@
-export type UserRole = "operator" | "manager" | "analyst" | "admin";
+export type UserRole = "operator" | "manager" | "analyst" | "director" | "admin";
 
 export interface SessionUser {
   id: number;
@@ -14,5 +14,6 @@ export const ROLE_LABELS: Record<UserRole, string> = {
   operator: "Operador",
   manager: "Gerente",
   analyst: "Analista",
+  director: "Diretor",
   admin: "Administrador",
 };

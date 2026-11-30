@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { SessionUser, UserRole } from "../types";
+import { SessionUser } from "../types";
+import { DELETE_ROLES, EDIT_ROLES } from "./roles";
 import { matchesSearch } from "./text";
 
-const MANAGE_ROLES: UserRole[] = ["manager", "analyst", "admin"];
-const DELETE_ROLES: UserRole[] = ["manager", "admin"];
+
 
 interface RegistryItem {
   id: number;
@@ -95,7 +95,7 @@ export function useRegistry<T extends RegistryItem>(
     setError,
     reload,
     toggleActive,
-    canManage: role !== undefined && MANAGE_ROLES.includes(role),
+    canManage: role !== undefined && EDIT_ROLES.includes(role),
     canDelete: role !== undefined && DELETE_ROLES.includes(role),
   };
 }

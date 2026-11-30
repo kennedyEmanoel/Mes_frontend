@@ -4,15 +4,13 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Breadcrumb } from "../../../components/Breadcrumb";
 import { DayCard, DayWithCards, ProductionCard, ProductionOptions } from "../../../lib/api";
-import { BRANCH_OPTIONS } from "../../../lib/branches";
+import { useBranches } from "../../../lib/branches";
 import { localToday, plural } from "../../../lib/production";
-import { SessionUser, UserRole } from "../../../types";
+import { DELETE_ROLES, EDIT_ROLES } from "../../../lib/roles";
+import { SessionUser } from "../../../types";
 import { CardFilters, CardFilterState } from "./CardFilters";
 import { CardGrid } from "./CardGrid";
 import { DayLists } from "./DayLists";
-
-const EDIT_ROLES: UserRole[] = ["manager", "analyst", "admin"];
-const DELETE_ROLES: UserRole[] = ["manager", "admin"];
 
 const BREADCRUMB = (
   <Breadcrumb
@@ -42,7 +40,10 @@ interface DayListsData {
 export default function ControlePage() {
   const router = useRouter();
   const [user, setUser] = useState<SessionUser | null>(null);
-  const [branchId, setBranchId] = useState<number | null>(null);
+  // Filiais que o usuário pode ver: a dele (e, para o gerente, as que criou); todas para
+  // diretor e administrador. Com mais de uma, aparece o seletor de filial.
+  const { branches, loading: branchesLoading } = useBranches("mine");
+  const [chosenBranchId, setChosenBranchId] = useState<number | null>(null);
   const [options, setOptions] = useState<ProductionOptions | null>(null);
   const [filters, setFilters] = useState<CardFilterState>({
     date: localToday(),
@@ -61,6 +62,10 @@ export default function ControlePage() {
   const [dirtyCount, setDirtyCount] = useState(0);
   const [pendingAction, setPendingAction] = useState<(() => void) | null>(null);
 
+  // Sem escolha no filtro, vale a filial do usuário ou, para quem não tem (diretor, administrador),
+  // a primeira da lista. Os dados só são buscados depois que a lista de filiais chega.
+  const branchId = chosenBranchId ?? user?.branchId ?? branches[0]?.id ?? null;
+  const ready = user !== null && !branchesLoading;
   const branchQuery = branchId === null ? "" : `branch_id=${branchId}`;
   const listsKey = `${filters.date}|${branchQuery}|${listsVersion}`;
   const cardOpen = card !== null;
@@ -70,12 +75,7 @@ export default function ControlePage() {
 
     getJson<{ user: SessionUser }>("/api/me")
       .then(({ user: sessionUser }) => {
-        if (cancelled) return;
-        setUser(sessionUser);
-        setBranchId(
-          sessionUser.branchId ??
-            (sessionUser.role === "admin" ? Number(BRANCH_OPTIONS[0].value) : null),
-        );
+        if (!cancelled) setUser(sessionUser);
       })
       .catch(() => {
         if (!cancelled) router.push("/login");
@@ -87,7 +87,7 @@ export default function ControlePage() {
   }, [router]);
 
   useEffect(() => {
-    if (!user) return;
+    if (!ready) return;
     let cancelled = false;
 
     getJson<ProductionOptions>(`/api/production-cards/options?${branchQuery}`)
@@ -119,11 +119,11 @@ export default function ControlePage() {
     return () => {
       cancelled = true;
     };
-  }, [user, branchQuery]);
+  }, [ready, branchQuery]);
 
   // As listas recarregam ao mudar o dia/filial e ao voltar de um cartão (totais atualizados).
   useEffect(() => {
-    if (!user || cardOpen) return;
+    if (!ready || cardOpen) return;
     let cancelled = false;
 
     Promise.all([
@@ -140,7 +140,7 @@ export default function ControlePage() {
     return () => {
       cancelled = true;
     };
-  }, [user, cardOpen, branchQuery, filters.date, listsKey]);
+  }, [ready, cardOpen, branchQuery, filters.date, listsKey]);
 
   useEffect(() => {
     if (dirtyCount === 0) return;
@@ -270,7 +270,18 @@ export default function ControlePage() {
           onChange={setFilters}
           options={options}
           branchId={branchId}
-          onBranchChange={user.role === "admin" ? setBranchId : null}
+          branches={branches}
+          onBranchChange={
+            branches.length > 1
+              ? // O cartão aberto é de uma filial só: trocar a filial fecha o cartão (pedindo
+                // confirmação se houver células não salvas) e volta para a lista daquela filial.
+                (nextBranchId) =>
+                  guard(() => {
+                    setChosenBranchId(nextBranchId);
+                    if (cardOpen) showCard(null);
+                  })
+              : null
+          }
           canEdit={canEdit}
           loading={cardLoading}
           onFind={() => guard(() => loadCard(false))}

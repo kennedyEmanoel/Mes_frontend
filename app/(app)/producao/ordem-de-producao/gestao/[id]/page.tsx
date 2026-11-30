@@ -3,17 +3,15 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Breadcrumb } from "../../../../../components/Breadcrumb";
+import { EDIT_ROLES } from "../../../../../lib/roles";
 import {
   DirectoryProductionOrder,
   DirectoryStep,
   DirectoryStepTemplate,
   DirectoryUser,
 } from "../../../../../lib/api";
-import { UserRole } from "../../../../../types";
 import { StepFormModal } from "./StepFormModal";
 import { AssignOperatorModal } from "./AssignOperatorModal";
-
-const MANAGE_ROLES: UserRole[] = ["manager", "analyst", "admin"];
 
 export default function OrdemDeProducaoDetailPage() {
   const router = useRouter();
@@ -81,7 +79,7 @@ export default function OrdemDeProducaoDetailPage() {
       })
       .then((data) => {
         if (cancelled) return;
-        setCanManage(MANAGE_ROLES.includes(data.user.role));
+        setCanManage(EDIT_ROLES.includes(data.user.role));
         return Promise.all([
           loadOrder(),
           loadSteps(),

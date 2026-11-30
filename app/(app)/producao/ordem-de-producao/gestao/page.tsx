@@ -4,11 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Breadcrumb } from "../../../../components/Breadcrumb";
+import { EDIT_ROLES } from "../../../../lib/roles";
 import { DirectoryProduct, DirectoryProductionOrder } from "../../../../lib/api";
-import { SessionUser, UserRole } from "../../../../types";
+import { SessionUser } from "../../../../types";
 import { ProductionOrderFormModal } from "./ProductionOrderFormModal";
-
-const MANAGE_ROLES: UserRole[] = ["manager", "analyst", "admin"];
 
 export default function GestaoPage() {
   const router = useRouter();
@@ -96,7 +95,7 @@ export default function GestaoPage() {
     );
   }
 
-  const canManage = MANAGE_ROLES.includes(currentUser.role);
+  const canManage = EDIT_ROLES.includes(currentUser.role);
 
   return (
     <div>

@@ -145,13 +145,51 @@ export function fetchUsers(token: string): Promise<DirectoryUser[]> {
   });
 }
 
-// --- Registries (operadores, produtos, etapas, variações) ---
+// --- Branches (filiais) ---
 
-export type RegistryResource =
-  | "operators"
-  | "products"
-  | "step-templates"
-  | "step-variations";
+export interface BranchPayload {
+  name: string;
+}
+
+/** Sem token: o backend libera a lista (só id e nome) porque o autocadastro precisa dela. */
+export function fetchBranches() {
+  return apiFetch("/branches");
+}
+
+/** As filiais que o usuário pode ver e alterar (todas, para diretor e administrador). */
+export function fetchMyBranches(token: string) {
+  return apiFetch("/branches/mine", {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export function createBranch(payload: BranchPayload, token: string) {
+  return apiFetch("/branches", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateBranch(id: number, payload: BranchPayload, token: string) {
+  return apiFetch(`/branches/${id}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteBranch(id: number, token: string) {
+  return apiFetch(`/branches/${id}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+// --- Registries (produtos, etapas, variações) ---
+// Operadores não têm cadastro próprio: são os usuários com cargo "operator" (tela Admin).
+
+export type RegistryResource = "products" | "step-templates" | "step-variations";
 
 export interface DeleteImpact {
   cards: number;
@@ -183,56 +221,6 @@ export function fetchRegistryImpact(
   token: string,
 ): Promise<DeleteImpact> {
   return apiFetch(`/${resource}/${id}/impact`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-}
-
-// --- Operators ---
-
-export interface DirectoryOperator {
-  id: number;
-  name: string;
-  active: boolean;
-  branchId: number;
-}
-
-export interface OperatorPayload {
-  name: string;
-  branch_id?: number;
-}
-
-export function fetchOperators(
-  token: string,
-  includeInactive = false,
-): Promise<DirectoryOperator[]> {
-  return apiFetch(`/operators${includeInactiveQuery(includeInactive)}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-}
-
-export function createOperator(payload: OperatorPayload, token: string) {
-  return apiFetch("/operators", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}` },
-    body: JSON.stringify(payload),
-  });
-}
-
-export function updateOperator(
-  id: number,
-  payload: Pick<OperatorPayload, "name">,
-  token: string,
-) {
-  return apiFetch(`/operators/${id}`, {
-    method: "PATCH",
-    headers: { Authorization: `Bearer ${token}` },
-    body: JSON.stringify(payload),
-  });
-}
-
-export function deleteOperator(id: number, token: string) {
-  return apiFetch(`/operators/${id}`, {
-    method: "DELETE",
     headers: { Authorization: `Bearer ${token}` },
   });
 }

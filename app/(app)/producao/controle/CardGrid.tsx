@@ -128,8 +128,10 @@ export function CardGrid({
     ...extraLabels.map((label) => ({ label, inGrid: false })),
   ];
 
-  const availableOperators = operators.filter(
-    (o) => o.branchId === card.branchId && !card.operators.some((c) => c.operatorId === o.id),
+  // Operadores = usuários com cargo Operador da filial do cartão (cadastrados na tela Admin).
+  const branchOperators = operators.filter((o) => o.branchId === card.branchId);
+  const availableOperators = branchOperators.filter(
+    (o) => !card.operators.some((c) => c.operatorId === o.id),
   );
   const chosenOperator =
     availableOperators.find((o) => o.id === selectedOperatorId) ?? availableOperators[0] ?? null;
@@ -364,7 +366,7 @@ export function CardGrid({
             >
               {availableOperators.length === 0 && (
                 <option value="">
-                  {operators.length === 0 ? "Cadastre operadores" : "Todos já escalados"}
+                  {branchOperators.length === 0 ? "Nenhum operador na filial" : "Todos já escalados"}
                 </option>
               )}
               {availableOperators.map((operator) => (
@@ -606,8 +608,9 @@ export function CardGrid({
 
       {card.operators.length === 0 && canEdit && (
         <p className="mt-3 text-sm text-zinc-500">
-          Nenhum operador neste cartão ainda. Escolha um operador acima e clique em
-          &quot;Adicionar&quot; para começar a lançar.
+          {branchOperators.length === 0
+            ? "Esta filial ainda não tem operadores. Cadastre na tela Admin os usuários com cargo Operador desta filial; eles aparecem aqui para serem escalados."
+            : 'Nenhum operador neste cartão ainda. Escolha um operador acima e clique em "Adicionar" para começar a lançar.'}
         </p>
       )}
 

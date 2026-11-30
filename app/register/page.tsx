@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { BRANCH_OPTIONS } from "../lib/branches";
+import { useBranches } from "../lib/branches";
 
 interface FormState {
   name: string;
@@ -22,6 +22,8 @@ interface FormErrors {
 
 export default function RegisterPage() {
   const router = useRouter();
+  // Lista pública: quem se cadastra ainda não tem login.
+  const { branches } = useBranches("all");
   const [form, setForm] = useState<FormState>({
     name: "",
     email: "",
@@ -166,9 +168,9 @@ export default function RegisterPage() {
               className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
             >
               <option value="">Selecione a filial</option>
-              {BRANCH_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
+              {branches.map((branch) => (
+                <option key={branch.id} value={branch.id}>
+                  {branch.name}
                 </option>
               ))}
             </select>

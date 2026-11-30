@@ -8,7 +8,7 @@ import {
   PRODUCTION_ORDER_STATUSES,
   ProductionOrderStatus,
 } from "../../../../lib/api";
-import { BRANCH_OPTIONS } from "../../../../lib/branches";
+import { useBranches } from "../../../../lib/branches";
 import { SessionUser } from "../../../../types";
 
 // <input type="date"> devolve "YYYY-MM-DD"; o backend espera um DateTime ISO-8601 completo.
@@ -50,7 +50,7 @@ function initialState(
     return {
       op_number: "",
       product_id: "",
-      branch_id: currentUser.role === "admin" ? "" : String(currentUser.branchId ?? ""),
+      branch_id: currentUser.branchId === null ? "" : String(currentUser.branchId),
       start_date: "",
       estimated_end_date: "",
       target_quantity: "",
@@ -79,7 +79,9 @@ export function ProductionOrderFormModal({
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
 
-  const canChooseBranch = currentUser.role === "admin";
+  // Escolhe a filial quem vê mais de uma (gerente que criou filiais, diretor, administrador).
+  const { branches } = useBranches("mine");
+  const canChooseBranch = branches.length > 1;
 
   function updateField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -209,9 +211,9 @@ export function ProductionOrderFormModal({
               className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 disabled:bg-zinc-100 disabled:text-zinc-500"
             >
               <option value="">Selecione a filial</option>
-              {BRANCH_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
+              {branches.map((branch) => (
+                <option key={branch.id} value={branch.id}>
+                  {branch.name}
                 </option>
               ))}
             </select>

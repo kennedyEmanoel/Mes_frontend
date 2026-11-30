@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { DirectoryUser } from "../../lib/api";
+import { canHandleRole, EDIT_ROLES } from "../../lib/roles";
 import { ROLE_LABELS, UserRole } from "../../types";
+import { AdminTabs } from "./AdminTabs";
 import { UserFormModal } from "./UserFormModal";
-
-const ALLOWED_ROLES: UserRole[] = ["manager", "analyst", "admin"];
 
 export default function AdminPage() {
   const router = useRouter();
@@ -14,6 +15,7 @@ export default function AdminPage() {
   const [users, setUsers] = useState<DirectoryUser[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [modalUser, setModalUser] = useState<DirectoryUser | null | "new">(null);
+  const [deletingUser, setDeletingUser] = useState<DirectoryUser | null>(null);
 
   function loadUsers() {
     return fetch("/api/users")
@@ -34,7 +36,7 @@ export default function AdminPage() {
       })
       .then((data) => {
         if (cancelled) return;
-        if (!ALLOWED_ROLES.includes(data.user.role)) {
+        if (!EDIT_ROLES.includes(data.user.role)) {
           router.push("/home");
           return;
         }
@@ -52,16 +54,14 @@ export default function AdminPage() {
     };
   }, [router]);
 
-  async function handleDelete(user: DirectoryUser) {
-    if (!window.confirm(`Excluir o usuário "${user.name}"?`)) return;
-
+  async function deleteUser(user: DirectoryUser) {
     const response = await fetch(`/api/users/${user.id}`, { method: "DELETE" });
-    if (response.ok) {
-      loadUsers();
-    } else {
+    if (!response.ok) {
       const body = await response.json().catch(() => null);
-      window.alert(body?.message ?? "Nao foi possivel excluir o usuario.");
+      throw new Error(body?.message ?? "Não foi possível excluir o usuário.");
     }
+    setDeletingUser(null);
+    loadUsers();
   }
 
   function handleSaved() {
@@ -77,10 +77,10 @@ export default function AdminPage() {
     );
   }
 
-  const isAdmin = currentRole === "admin";
-
   return (
     <div className="px-6 py-6">
+      <AdminTabs role={currentRole} />
+
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-base font-semibold text-zinc-900">Usuários</h1>
@@ -110,7 +110,7 @@ export default function AdminPage() {
           </thead>
           <tbody className="divide-y divide-zinc-100">
             {users.map((user) => {
-              const canManage = isAdmin || user.role !== "admin";
+              const canManage = canHandleRole(currentRole, user.role);
               return (
                 <tr key={user.id}>
                   <td className="px-4 py-3 text-zinc-900">{user.name}</td>
@@ -131,7 +131,7 @@ export default function AdminPage() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleDelete(user)}
+                          onClick={() => setDeletingUser(user)}
                           className="text-sm font-medium text-red-600 hover:text-red-700"
                         >
                           Excluir
@@ -149,10 +149,28 @@ export default function AdminPage() {
       {modalUser !== null && (
         <UserFormModal
           editingUser={modalUser === "new" ? null : modalUser}
-          canAssignAdmin={isAdmin}
+          currentRole={currentRole}
           onClose={() => setModalUser(null)}
           onSaved={handleSaved}
         />
+      )}
+
+      {deletingUser && (
+        <ConfirmDialog
+          title="Excluir usuário"
+          onConfirm={() => deleteUser(deletingUser)}
+          onClose={() => setDeletingUser(null)}
+        >
+          <p>
+            Excluir <strong>{deletingUser.name}</strong>? Não há como desfazer.
+          </p>
+          {deletingUser.role === "operator" && (
+            <p className="mt-2 text-zinc-500">
+              Ele sai das listas do controle de produção, mas os lançamentos dele continuam nos
+              cartões e na análise.
+            </p>
+          )}
+        </ConfirmDialog>
       )}
     </div>
   );

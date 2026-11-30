@@ -100,26 +100,6 @@ function AnaliseIcon() {
   );
 }
 
-function OperadoresIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <circle cx="9" cy="8" r="3" />
-      <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
-      <path d="M16 5.5a3 3 0 0 1 0 5" />
-      <path d="M17.5 14.5a5.5 5.5 0 0 1 3 4.5" />
-    </svg>
-  );
-}
-
 function EtapasIcon() {
   return (
     <svg
@@ -163,7 +143,7 @@ export default function ProducaoPage() {
           iconColor: "text-teal-600",
         },
         {
-          label: "Painel detalhado (TV)",
+          label: "Painel detalhado",
           description: "Uma etapa por vez, com o desempenho de cada operador na faixa atual.",
           href: "/painel/detalhado",
           icon: <PainelIcon />,
@@ -171,7 +151,7 @@ export default function ProducaoPage() {
           iconColor: "text-violet-600",
         },
         {
-          label: "Painel geral (TV)",
+          label: "Painel geral",
           description: "Todas as etapas com o total do dia e da faixa atual.",
           href: "/painel/geral",
           icon: <PainelIcon />,
@@ -185,14 +165,6 @@ export default function ProducaoPage() {
           icon: <OrdemProducaoIcon />,
           iconBg: "bg-indigo-100",
           iconColor: "text-indigo-600",
-        },
-        {
-          label: "Operadores",
-          description: "Cadastre as pessoas que são escaladas nos cartões de produção.",
-          href: "/producao/operadores",
-          icon: <OperadoresIcon />,
-          iconBg: "bg-sky-100",
-          iconColor: "text-sky-600",
         },
         {
           label: "Produtos",

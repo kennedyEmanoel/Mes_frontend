@@ -3,7 +3,7 @@
 import { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Breadcrumb } from "../../../components/Breadcrumb";
-import { BRANCH_OPTIONS } from "../../../lib/branches";
+import { useBranches } from "../../../lib/branches";
 import { dayLabel, formatPeriod } from "../../../lib/format";
 import {
   PerformanceAnalysis,
@@ -102,6 +102,8 @@ export default function AnalisePage() {
   const router = useRouter();
   const [today] = useState(() => localToday());
   const [user, setUser] = useState<SessionUser | null>(null);
+  // Com mais de uma filial visível (gerente que criou filiais, diretor, administrador), aparece o seletor.
+  const { branches } = useBranches("mine");
   const [branchId, setBranchId] = useState<number | null>(null);
   const [options, setOptions] = useState<PerformanceOption[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -237,7 +239,7 @@ export default function AnalisePage() {
               Eficiência de um operador num produto e etapa, a partir dos registros hora a hora.
             </p>
           </div>
-          {user.role === "admin" && (
+          {branches.length > 1 && (
             <label className="flex items-center gap-2 text-sm text-zinc-600">
               Filial
               <select
@@ -246,9 +248,9 @@ export default function AnalisePage() {
                 className="rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500"
               >
                 {user.branchId === null && <option value="">Todas</option>}
-                {BRANCH_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
+                {branches.map((branch) => (
+                  <option key={branch.id} value={branch.id}>
+                    {branch.name}
                   </option>
                 ))}
               </select>

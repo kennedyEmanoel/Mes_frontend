@@ -2,7 +2,8 @@
 
 import { FormEvent, useState } from "react";
 import { ApiError, DirectoryUser } from "../../lib/api";
-import { BRANCH_OPTIONS } from "../../lib/branches";
+import { useBranches } from "../../lib/branches";
+import { ALL_BRANCHES_ROLES, canHandleRole } from "../../lib/roles";
 import { ROLE_LABELS, UserRole } from "../../types";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -25,7 +26,8 @@ interface FormErrors {
 
 interface UserFormModalProps {
   editingUser: DirectoryUser | null;
-  canAssignAdmin: boolean;
+  /** Cargo de quem está editando: define quais cargos ele pode atribuir. */
+  currentRole: UserRole;
   onClose: () => void;
   onSaved: () => void;
 }
@@ -45,17 +47,20 @@ function initialState(user: DirectoryUser | null): FormState {
 
 export function UserFormModal({
   editingUser,
-  canAssignAdmin,
+  currentRole,
   onClose,
   onSaved,
 }: UserFormModalProps) {
   const [form, setForm] = useState<FormState>(initialState(editingUser));
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  // Só as filiais em que quem edita pode cadastrar (todas, para diretor e administrador).
+  const { branches } = useBranches("mine");
 
-  const isAdminRole = form.role === "admin";
-  const roleOptions = (Object.keys(ROLE_LABELS) as UserRole[]).filter(
-    (role) => role !== "admin" || canAssignAdmin,
+  // Diretor e administrador veem todas as filiais: não têm filial própria.
+  const isAdminRole = ALL_BRANCHES_ROLES.includes(form.role);
+  const roleOptions = (Object.keys(ROLE_LABELS) as UserRole[]).filter((role) =>
+    canHandleRole(currentRole, role),
   );
 
   function updateField<K extends keyof FormState>(key: K, value: FormState[K]) {
@@ -215,9 +220,9 @@ export function UserFormModal({
                 className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
               >
                 <option value="">Selecione a filial</option>
-                {BRANCH_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
+                {branches.map((branch) => (
+                  <option key={branch.id} value={String(branch.id)}>
+                    {branch.name}
                   </option>
                 ))}
               </select>

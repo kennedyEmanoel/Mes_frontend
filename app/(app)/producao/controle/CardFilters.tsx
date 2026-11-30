@@ -2,7 +2,7 @@
 
 import { ReactNode } from "react";
 import { ProductionOptions } from "../../../lib/api";
-import { BRANCH_OPTIONS } from "../../../lib/branches";
+import { Branch } from "../../../lib/branches";
 
 export interface CardFilterState {
   date: string;
@@ -17,7 +17,9 @@ interface CardFiltersProps {
   onChange: (filters: CardFilterState) => void;
   options: ProductionOptions | null;
   branchId: number | null;
-  /** Só o admin escolhe a filial; para os demais, a filial é a do usuário. */
+  /** Filiais que o usuário pode ver (opções do seletor). */
+  branches: Branch[];
+  /** Só aparece para quem vê mais de uma filial; para os demais, vale a filial do usuário. */
   onBranchChange: ((branchId: number) => void) | null;
   canEdit: boolean;
   loading: boolean;
@@ -42,6 +44,7 @@ export function CardFilters({
   onChange,
   options,
   branchId,
+  branches,
   onBranchChange,
   canEdit,
   loading,
@@ -70,9 +73,9 @@ export function CardFilters({
             onChange={(e) => onBranchChange(Number(e.target.value))}
             className={FIELD_CLASS}
           >
-            {BRANCH_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
+            {branches.map((branch) => (
+              <option key={branch.id} value={branch.id}>
+                {branch.name}
               </option>
             ))}
           </select>
