@@ -122,7 +122,7 @@ export function StepFormModal({
               id="step_template_id"
               value={form.step_template_id}
               onChange={(e) => updateField("step_template_id", e.target.value)}
-              className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+              className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
             >
               <option value="">Selecione a etapa</option>
               {stepTemplates.map((stepTemplate) => (
@@ -146,7 +146,7 @@ export function StepFormModal({
               min={0}
               value={form.order_index}
               onChange={(e) => updateField("order_index", e.target.value)}
-              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
               placeholder="Ex: 1"
             />
             {errors.order_index && (
@@ -167,7 +167,7 @@ export function StepFormModal({
               min={0}
               value={form.target_quantity}
               onChange={(e) => updateField("target_quantity", e.target.value)}
-              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
               placeholder="Ex: 100"
             />
           </div>
@@ -185,7 +185,7 @@ export function StepFormModal({
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700 disabled:opacity-60"
+              className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
             >
               {submitting ? "Salvando..." : "Salvar"}
             </button>

@@ -169,7 +169,7 @@ export function ProductionOrderFormModal({
               type="text"
               value={form.op_number}
               onChange={(e) => updateField("op_number", e.target.value)}
-              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
               placeholder="Ex: OP-0001"
             />
             {errors.op_number && (
@@ -185,7 +185,7 @@ export function ProductionOrderFormModal({
               id="product_id"
               value={form.product_id}
               onChange={(e) => updateField("product_id", e.target.value)}
-              className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+              className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
             >
               <option value="">Selecione o produto</option>
               {products.map((product) => (
@@ -208,7 +208,7 @@ export function ProductionOrderFormModal({
               value={form.branch_id}
               onChange={(e) => updateField("branch_id", e.target.value)}
               disabled={!canChooseBranch}
-              className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 disabled:bg-zinc-100 disabled:text-zinc-500"
+              className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:bg-zinc-100 disabled:text-zinc-500"
             >
               <option value="">Selecione a filial</option>
               {branches.map((branch) => (
@@ -232,7 +232,7 @@ export function ProductionOrderFormModal({
                 type="date"
                 value={form.start_date}
                 onChange={(e) => updateField("start_date", e.target.value)}
-                className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+                className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
               />
             </div>
             <div>
@@ -247,7 +247,7 @@ export function ProductionOrderFormModal({
                 type="date"
                 value={form.estimated_end_date}
                 onChange={(e) => updateField("estimated_end_date", e.target.value)}
-                className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+                className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
               />
             </div>
           </div>
@@ -265,7 +265,7 @@ export function ProductionOrderFormModal({
               min={1}
               value={form.target_quantity}
               onChange={(e) => updateField("target_quantity", e.target.value)}
-              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
               placeholder="Ex: 100"
             />
             {errors.target_quantity && (
@@ -281,7 +281,7 @@ export function ProductionOrderFormModal({
               id="status"
               value={form.status}
               onChange={(e) => updateField("status", e.target.value as ProductionOrderStatus)}
-              className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+              className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
             >
               {PRODUCTION_ORDER_STATUSES.map((status) => (
                 <option key={status} value={status}>
@@ -304,7 +304,7 @@ export function ProductionOrderFormModal({
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700 disabled:opacity-60"
+              className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
             >
               {submitting ? "Salvando..." : "Salvar"}
             </button>

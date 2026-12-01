@@ -13,7 +13,7 @@ interface StepVariationsRowProps {
 }
 
 const INPUT_CLASS =
-  "w-full max-w-xs rounded-md border border-zinc-300 px-3 py-1.5 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500";
+  "w-full max-w-xs rounded-md border border-zinc-300 px-3 py-1.5 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500";
 
 /** Variações de uma etapa (ex.: Soldagem → Cabos, Retrabalho), geridas na própria linha expandida. */
 export function StepVariationsRow({
@@ -103,7 +103,7 @@ export function StepVariationsRow({
                   <button
                     type="submit"
                     disabled={busy || !editingName.trim()}
-                    className="rounded-md bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 disabled:opacity-60"
+                    className="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
                   >
                     Salvar
                   </button>

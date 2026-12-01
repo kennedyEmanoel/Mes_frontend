@@ -52,7 +52,7 @@ export default function ProdutosPage() {
             <button
               type="button"
               onClick={() => setModalProduct("new")}
-              className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700"
+              className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-700"
             >
               Novo produto
             </button>

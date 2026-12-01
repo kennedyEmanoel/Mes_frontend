@@ -58,7 +58,7 @@ export function DayLists({
                   type="button"
                   onClick={() => onSelectDay(day.date)}
                   className={`min-w-28 shrink-0 rounded-lg border bg-white px-3 py-2 text-left transition-colors hover:bg-zinc-50 ${
-                    isSelected ? "border-zinc-900 ring-1 ring-zinc-900" : "border-zinc-200"
+                    isSelected ? "border-emerald-600 ring-1 ring-emerald-600" : "border-zinc-200"
                   }`}
                 >
                   <p className="text-xs font-medium uppercase text-zinc-500">{label.weekday}</p>

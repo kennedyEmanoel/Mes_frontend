@@ -7,11 +7,6 @@ export interface Branch {
   name: string;
 }
 
-/**
- * Filiais vindas da API (cadastradas em Admin → Filiais), nunca fixas no código.
- * - "mine": as que o usuário logado pode ver e alterar (todas, para diretor e administrador).
- * - "all": todas, sem login; usada no autocadastro.
- */
 export function useBranches(scope: "mine" | "all" = "mine") {
   const [branches, setBranches] = useState<Branch[] | null>(null);
   const [error, setError] = useState<string | null>(null);

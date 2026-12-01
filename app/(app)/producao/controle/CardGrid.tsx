@@ -312,7 +312,7 @@ export function CardGrid({
 
   return (
     <div className="mt-6">
-      <div className="flex flex-wrap items-center gap-3 rounded-t-lg bg-zinc-900 px-4 py-3 text-white">
+      <div className="flex flex-wrap items-center gap-3 rounded-t-lg bg-emerald-800 px-4 py-3 text-white">
         <button
           type="button"
           onClick={onBack}
@@ -350,7 +350,7 @@ export function CardGrid({
               onChange={(e) => setTargetInput(e.target.value)}
               onBlur={saveDefaultTarget}
               onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
-              className="w-16 rounded-md border border-zinc-300 bg-white px-2 py-1 text-sm text-zinc-900 outline-none focus:border-zinc-500"
+              className="w-16 rounded-md border border-zinc-300 bg-white px-2 py-1 text-sm text-zinc-900 outline-none focus:border-emerald-500"
             />
           ) : (
             <span className="font-medium text-zinc-900">{card.defaultHourlyTarget}</span>
@@ -362,7 +362,7 @@ export function CardGrid({
             <select
               value={chosenOperator?.id ?? ""}
               onChange={(e) => setSelectedOperatorId(Number(e.target.value))}
-              className="rounded-md border border-zinc-300 bg-white px-2 py-1 text-sm text-zinc-900 outline-none focus:border-zinc-500"
+              className="rounded-md border border-zinc-300 bg-white px-2 py-1 text-sm text-zinc-900 outline-none focus:border-emerald-500"
             >
               {availableOperators.length === 0 && (
                 <option value="">
@@ -379,7 +379,7 @@ export function CardGrid({
               type="button"
               onClick={addOperator}
               disabled={addingOperator || !chosenOperator}
-              className="rounded-md bg-zinc-900 px-3 py-1 text-sm font-medium text-white transition-colors hover:bg-zinc-700 disabled:opacity-60"
+              className="rounded-md bg-emerald-600 px-3 py-1 text-sm font-medium text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
             >
               Adicionar
             </button>
@@ -413,7 +413,7 @@ export function CardGrid({
           <table className="min-w-full border-collapse text-xs">
             <thead>
               <tr className="text-white">
-                <th rowSpan={2} className="bg-zinc-800 px-3 py-2 text-left font-medium">
+                <th rowSpan={2} className="bg-emerald-900 px-3 py-2 text-left font-medium">
                   Horário
                 </th>
                 {card.operators.map((operator, index) => (
@@ -499,7 +499,7 @@ export function CardGrid({
                                 aria-label={`Meta de ${operator.name} em ${label}`}
                                 onChange={(e) => changeCell(operator, label, "target", e.target.value)}
                                 onKeyDown={(e) => saveOnEnter(e, operator, label)}
-                                className={`w-14 rounded border px-1 py-0.5 text-center text-xs outline-none focus:border-zinc-500 ${
+                                className={`w-14 rounded border px-1 py-0.5 text-center text-xs outline-none focus:border-emerald-500 ${
                                   isDraft && targetInvalid ? "border-red-300" : "border-zinc-300"
                                 }`}
                               />
@@ -519,7 +519,7 @@ export function CardGrid({
                                   changeCell(operator, label, "produced", e.target.value)
                                 }
                                 onKeyDown={(e) => saveOnEnter(e, operator, label)}
-                                className="w-14 rounded border border-zinc-300 bg-green-50 px-1 py-0.5 text-center text-xs outline-none focus:border-zinc-500"
+                                className="w-14 rounded border border-zinc-300 bg-green-50 px-1 py-0.5 text-center text-xs outline-none focus:border-emerald-500"
                               />
                             ) : (
                               <span className="text-zinc-700">{record?.produced ?? "—"}</span>
@@ -550,7 +550,7 @@ export function CardGrid({
                                       : targetInvalid
                                         ? "bg-zinc-200 text-zinc-400"
                                         : isDraft
-                                          ? "bg-zinc-900 text-white hover:bg-zinc-700"
+                                          ? "bg-emerald-600 text-white hover:bg-emerald-700"
                                           : "bg-zinc-200 text-zinc-700 hover:bg-zinc-300"
                                   }`}
                                 >
@@ -577,7 +577,7 @@ export function CardGrid({
                 );
               })}
 
-              <tr className="bg-zinc-900 font-semibold text-white">
+              <tr className="bg-emerald-950 font-semibold text-white">
                 <td className="whitespace-nowrap px-3 py-2">Total geral</td>
                 {operatorTotals.map((total) => (
                   <Fragment key={total.id}>

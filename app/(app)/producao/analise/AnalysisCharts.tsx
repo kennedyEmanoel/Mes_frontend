@@ -85,7 +85,12 @@ export function ChartCard({
   children: ReactNode;
 }) {
   return (
-    <section className="flex min-w-0 flex-col gap-3 rounded-lg border border-zinc-200 bg-white p-4">
+    // data-export-*: a exportação para PDF encontra o gráfico (canvas) e o título por aqui.
+    <section
+      data-export-chart={title}
+      data-export-subtitle={subtitle ?? ""}
+      className="flex min-w-0 flex-col gap-3 rounded-lg border border-zinc-200 bg-white p-4"
+    >
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-zinc-900">{title}</h3>
@@ -125,7 +130,7 @@ export function Segmented<V extends string>({
             onClick={() => onChange(option.value)}
             className={`rounded px-2.5 py-1 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
               active
-                ? "bg-white font-semibold text-zinc-900 shadow-sm"
+                ? "bg-emerald-600 font-semibold text-white shadow-sm"
                 : "font-medium text-zinc-500 hover:text-zinc-800"
             }`}
           >

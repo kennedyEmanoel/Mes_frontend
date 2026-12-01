@@ -61,7 +61,7 @@ export function BranchFormModal({ editingBranch, onClose, onSaved }: BranchFormM
               autoFocus
               onChange={(e) => setName(e.target.value)}
               aria-invalid={error !== null}
-              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+              className="mt-1 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
               placeholder="Ex.: Curitiba"
             />
           </div>
@@ -79,7 +79,7 @@ export function BranchFormModal({ editingBranch, onClose, onSaved }: BranchFormM
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700 disabled:opacity-60"
+              className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
             >
               {submitting ? "Salvando..." : "Salvar"}
             </button>

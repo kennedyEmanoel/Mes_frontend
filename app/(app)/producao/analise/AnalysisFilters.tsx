@@ -34,7 +34,7 @@ interface AnalysisFiltersProps {
 const PRESETS = [7, 14, 30, 90] as const;
 
 const FIELD_CLASS =
-  "rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 aria-[invalid=true]:border-red-400";
+  "rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 aria-[invalid=true]:border-red-400";
 const PRESET_CLASS =
   "rounded-md border border-zinc-300 px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-40";
 

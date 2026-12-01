@@ -22,7 +22,7 @@ export function RegistryTabs() {
             aria-current={isActive ? "page" : undefined}
             className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
               isActive
-                ? "border-zinc-900 text-zinc-900"
+                ? "border-emerald-600 text-emerald-700"
                 : "border-transparent text-zinc-500 hover:text-zinc-700"
             }`}
           >
@@ -63,7 +63,7 @@ export function RegistryToolbar({
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder={searchPlaceholder}
-          className="w-full max-w-xs rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
+          className="w-full max-w-xs rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
         />
         <label className="flex select-none items-center gap-2 text-sm text-zinc-600">
           <input

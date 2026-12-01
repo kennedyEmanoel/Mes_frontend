@@ -35,6 +35,7 @@ import {
 } from "./cascadeOptions";
 import { CriticalLists } from "./CriticalLists";
 import { DaySlotMap } from "./DaySlotMap";
+import { ExportButtons } from "./ExportButtons";
 import { SlotTable } from "./SlotTable";
 import { SummaryCards } from "./SummaryCards";
 
@@ -114,6 +115,8 @@ export default function AnalisePage() {
   const [hourlyMode, setHourlyMode] = useState<HourlyMode>("day");
   const [trendView, setTrendView] = useState<TrendView>("period");
   const initialized = useRef(false);
+  // Área do relatório: a exportação para PDF captura os gráficos que estão aqui dentro.
+  const reportRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -245,7 +248,7 @@ export default function AnalisePage() {
               <select
                 value={branchId ?? ""}
                 onChange={(e) => setBranchId(Number(e.target.value) || null)}
-                className="rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-500"
+                className="rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500"
               >
                 {user.branchId === null && <option value="">Todas</option>}
                 {branches.map((branch) => (
@@ -271,7 +274,7 @@ export default function AnalisePage() {
           />
         )}
 
-        <div className="mt-6 flex flex-col gap-8">
+        <div ref={reportRef} className="mt-6 flex flex-col gap-8">
           {loadError && <Alert text={loadError} />}
           {error && <Alert text={error} />}
 
@@ -305,7 +308,7 @@ export default function AnalisePage() {
                   <button
                     type="button"
                     onClick={() => setPeriod(dataPeriod)}
-                    className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-700"
+                    className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-700"
                   >
                     Ver período com dados
                   </button>
@@ -325,7 +328,10 @@ export default function AnalisePage() {
                     {plural(filter.periodDays, "dia", "dias")})
                   </p>
                 </div>
-                {loading && <span className="text-xs text-zinc-400">Atualizando...</span>}
+                <div className="flex items-center gap-3">
+                  {loading && <span className="text-xs text-zinc-400">Atualizando...</span>}
+                  <ExportButtons data={data} chartsRef={reportRef} disabled={loading} />
+                </div>
               </header>
 
               <Section
