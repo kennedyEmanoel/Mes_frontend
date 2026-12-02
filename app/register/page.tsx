@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useBranches } from "../lib/branches";
+import { DemoNotice } from "../components/DemoNotice";
 
 interface FormState {
   name: string;
@@ -105,6 +106,7 @@ export default function RegisterPage() {
         <p className="mt-1 text-sm text-zinc-600">
           Cadastre-se para acessar o sistema.
         </p>
+        <DemoNotice />
 
         <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
           <div>

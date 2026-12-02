@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { DemoNotice } from "../components/DemoNotice";
 
 interface FormErrors {
   email?: string;
@@ -85,6 +86,7 @@ export default function LoginPage() {
         <p className="mt-1 text-sm text-zinc-600">
           Acesse com seu email e senha.
         </p>
+        <DemoNotice />
 
         <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
           <div>

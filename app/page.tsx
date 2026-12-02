@@ -373,7 +373,7 @@ export default function LandingPage() {
             </a>
           </nav>
           <Link
-            href="/login"
+            href="/home"
             className="rounded-md bg-zinc-800 px-4 py-2 text-xs font-bold uppercase tracking-wide text-white hover:bg-zinc-700"
           >
             Acessar sistema
@@ -400,7 +400,7 @@ export default function LandingPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/login"
+                href="/home"
                 className={`${GRADIENT} rounded-md px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 hover:opacity-90`}
               >
                 Acessar o sistema
@@ -504,7 +504,7 @@ export default function LandingPage() {
             </div>
             <div className="flex gap-3">
               <Link
-                href="/login"
+                href="/home"
                 className="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-50"
               >
                 Entrar

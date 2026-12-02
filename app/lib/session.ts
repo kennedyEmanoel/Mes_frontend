@@ -44,7 +44,8 @@ export async function getSessionCookies() {
 // SOMENTE DESENVOLVIMENTO: com DEV_AUTO_LOGIN_EMAIL e DEV_AUTO_LOGIN_PASSWORD definidos,
 // uma requisicao sem sessao entra sozinha com essa conta e grava os cookies, como se o
 // usuario tivesse feito login. O backend continua validando o token e as permissoes.
-// Nunca defina essas variaveis em producao.
+// Em producao, so na demonstracao publica e com a conta Visitante (protegida no backend por
+// PROTECTED_USER_EMAILS); nunca com a sua conta de administrador.
 const DEV_AUTO_LOGIN_EMAIL = process.env.DEV_AUTO_LOGIN_EMAIL;
 const DEV_AUTO_LOGIN_PASSWORD = process.env.DEV_AUTO_LOGIN_PASSWORD;
 
