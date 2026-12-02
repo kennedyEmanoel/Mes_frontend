@@ -71,7 +71,7 @@ export function AssignOperatorModal({
 
         <div className="mt-4 space-y-2">
           {step.assignments.length === 0 && (
-            <p className="text-sm text-zinc-400">Nenhum operador atribuído.</p>
+            <p className="text-sm text-zinc-500">Nenhum operador atribuído.</p>
           )}
           {step.assignments.map((assignment) => (
             <div

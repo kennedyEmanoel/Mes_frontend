@@ -89,7 +89,7 @@ export default function GestaoPage() {
       <div>
         <Breadcrumb items={breadcrumbItems} />
         <div className="flex flex-1 items-center justify-center px-4 py-16">
-          <p className="text-sm text-zinc-500">Carregando...</p>
+          <p className="text-sm text-zinc-600">Carregando...</p>
         </div>
       </div>
     );
@@ -105,7 +105,7 @@ export default function GestaoPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-base font-semibold text-zinc-900">Ordens de Produção</h1>
-            <p className="mt-1 text-sm text-zinc-500">
+            <p className="mt-1 text-sm text-zinc-600">
               Gerencie as ordens de produção com controle de etapas e status.
             </p>
           </div>
@@ -124,22 +124,22 @@ export default function GestaoPage() {
           <table className="min-w-full divide-y divide-zinc-200 text-sm">
             <thead className="bg-zinc-50">
               <tr>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Nº OP</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Produto</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Filial</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Qtd. alvo</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Status</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Ações</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Nº OP</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Produto</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Filial</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Qtd. alvo</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Status</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Ações</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-100">
               {orders.map((order) => (
                 <tr key={order.id}>
                   <td className="px-4 py-3 text-zinc-900">{order.opNumber}</td>
-                  <td className="px-4 py-3 text-zinc-500">{order.product.commercialName}</td>
-                  <td className="px-4 py-3 text-zinc-500">{order.branch.name}</td>
-                  <td className="px-4 py-3 text-zinc-500">{order.targetQuantity}</td>
-                  <td className="px-4 py-3 text-zinc-500">{order.status}</td>
+                  <td className="px-4 py-3 text-zinc-600">{order.product.commercialName}</td>
+                  <td className="px-4 py-3 text-zinc-600">{order.branch.name}</td>
+                  <td className="px-4 py-3 text-zinc-600">{order.targetQuantity}</td>
+                  <td className="px-4 py-3 text-zinc-600">{order.status}</td>
                   <td className="px-4 py-3">
                     <div className="flex gap-3">
                       <Link

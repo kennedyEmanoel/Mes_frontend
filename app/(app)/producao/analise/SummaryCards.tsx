@@ -90,14 +90,14 @@ function IndicatorCard({
       title={hint}
       className={`flex flex-col gap-2 rounded-lg border border-t-4 border-zinc-200 bg-white p-4 ${BORDER[highlight]}`}
     >
-      <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">{label}</p>
+      <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-600">{label}</p>
       <p
         className={`${compact ? "text-2xl" : "text-3xl"} font-extrabold leading-tight tabular-nums ${VALUE[highlight]}`}
       >
         {value}
       </p>
       {children}
-      {detail && <div className="text-xs leading-relaxed text-zinc-500">{detail}</div>}
+      {detail && <div className="text-xs leading-relaxed text-zinc-600">{detail}</div>}
     </div>
   );
 }
@@ -153,7 +153,7 @@ export function SummaryCards({ overall }: { overall: OverallSummary }) {
           value={
             <>
               {formatNumber(overall.totalProduced)}
-              <span className="text-lg font-semibold text-zinc-400">
+              <span className="text-lg font-semibold text-zinc-500">
                 {" "}
                 / {formatNumber(overall.totalTarget)}
               </span>

@@ -7,13 +7,13 @@ import { dayLabel, formatNumber, formatPct, formatSigned, formatSlot } from "../
 import { STATUS_STYLE } from "./statusStyles";
 
 const HEADER =
-  "sticky top-0 z-10 bg-zinc-50 px-2 py-2 text-center text-[10px] font-bold uppercase tracking-wide text-zinc-500";
+  "sticky top-0 z-10 bg-zinc-50 px-2 py-2 text-center text-[10px] font-bold uppercase tracking-wide text-zinc-600";
 
 function MapCell({ cell, day }: { cell: HourCell; day: PerformanceDay }) {
   const where = `${dayLabel(day.date)} · ${formatSlot(cell.timeSlot)}`;
   if (!cell.recorded) {
     return (
-      <td className="px-2 py-1.5 text-center text-zinc-300" title={`${where}: sem registro`}>
+      <td className="px-2 py-1.5 text-center text-zinc-400" title={`${where}: sem registro`}>
         —
       </td>
     );
@@ -28,18 +28,18 @@ function MapCell({ cell, day }: { cell: HourCell; day: PerformanceDay }) {
       <p className={`text-sm font-semibold leading-tight tabular-nums ${style.text}`}>
         {formatNumber(cell.produced)}
       </p>
-      <p className="text-[10px] leading-tight text-zinc-400">/ {formatNumber(cell.target)}</p>
+      <p className="text-[10px] leading-tight text-zinc-500">/ {formatNumber(cell.target)}</p>
     </td>
   );
 }
 
 function DayTotal({ day }: { day: PerformanceDay }) {
-  if (!day.recorded) return <td className="px-2 py-1.5 text-center text-zinc-300">—</td>;
+  if (!day.recorded) return <td className="px-2 py-1.5 text-center text-zinc-400">—</td>;
   const style = STATUS_STYLE[day.status];
   return (
     <td className="px-2 py-1.5 text-center">
       <p className={`text-sm font-bold tabular-nums ${style.text}`}>{formatPct(day.efficiency)}</p>
-      <p className="text-[10px] text-zinc-400">
+      <p className="text-[10px] text-zinc-500">
         {formatNumber(day.produced)} / {formatNumber(day.target)}
       </p>
     </td>
@@ -48,7 +48,7 @@ function DayTotal({ day }: { day: PerformanceDay }) {
 
 function MapLegend() {
   return (
-    <div className="flex flex-wrap items-center gap-3 text-[11px] text-zinc-500">
+    <div className="flex flex-wrap items-center gap-3 text-[11px] text-zinc-600">
       {(
         [
           ["on-target", " (≥ 100%)"],
@@ -63,7 +63,7 @@ function MapLegend() {
         </span>
       ))}
       <span className="inline-flex items-center gap-1.5">
-        <span className="font-semibold text-zinc-400">—</span> sem registro (não é o mesmo que
+        <span className="font-semibold text-zinc-500">—</span> sem registro (não é o mesmo que
         produção zero)
       </span>
     </div>
@@ -91,8 +91,8 @@ export function DaySlotMap({
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-zinc-900">Dia a dia, hora a hora</h3>
-          <p className="text-xs text-zinc-500">
-            Realizado <span className="text-zinc-400">/ meta</span> de cada faixa. Clique em um dia
+          <p className="text-xs text-zinc-600">
+            Realizado <span className="text-zinc-500">/ meta</span> de cada faixa. Clique em um dia
             para vê-lo no gráfico por hora.
           </p>
         </div>
@@ -156,7 +156,7 @@ export function DaySlotMap({
                         ? "bg-zinc-100 text-zinc-900"
                         : day.recorded
                           ? "bg-white text-zinc-700"
-                          : "bg-white text-zinc-300"
+                          : "bg-white text-zinc-400"
                     }`}
                   >
                     {dayLabel(day.date)}
@@ -181,13 +181,13 @@ export function DaySlotMap({
               {slots.map((s) => (
                 <td key={s.timeSlot} className="px-2 py-2 text-center">
                   {s.recordedDays === 0 ? (
-                    <span className="text-zinc-300">—</span>
+                    <span className="text-zinc-400">—</span>
                   ) : (
                     <>
                       <p className={`text-xs font-bold tabular-nums ${STATUS_STYLE[s.status].text}`}>
                         {formatPct(s.efficiency, 0)}
                       </p>
-                      <p className="text-[10px] text-zinc-400">
+                      <p className="text-[10px] text-zinc-500">
                         {formatNumber(s.produced)} / {formatNumber(s.target)}
                       </p>
                     </>

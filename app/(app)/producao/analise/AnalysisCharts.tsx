@@ -94,14 +94,14 @@ export function ChartCard({
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-zinc-900">{title}</h3>
-          {subtitle && <p className="text-xs text-zinc-500">{subtitle}</p>}
+          {subtitle && <p className="text-xs text-zinc-600">{subtitle}</p>}
         </div>
         {actions}
       </header>
       <div role="img" aria-label={ariaLabel} className="relative" style={{ height }}>
         {children}
       </div>
-      {footer && <div className="text-[11px] leading-relaxed text-zinc-500">{footer}</div>}
+      {footer && <div className="text-[11px] leading-relaxed text-zinc-600">{footer}</div>}
     </section>
   );
 }
@@ -131,7 +131,7 @@ export function Segmented<V extends string>({
             className={`rounded px-2.5 py-1 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
               active
                 ? "bg-emerald-600 font-semibold text-white shadow-sm"
-                : "font-medium text-zinc-500 hover:text-zinc-800"
+                : "font-medium text-zinc-600 hover:text-zinc-800"
             }`}
           >
             {option.label}
@@ -620,7 +620,7 @@ const DIRECTION: Record<TrendDirection, { label: string; arrow: string; classNam
   rising: { label: "Produtividade subindo", arrow: "↗", className: "bg-emerald-100 text-emerald-700" },
   falling: { label: "Produtividade caindo", arrow: "↘", className: "bg-red-100 text-red-700" },
   stable: { label: "Produtividade estável", arrow: "→", className: "bg-zinc-100 text-zinc-700" },
-  insufficient: { label: "Tendência indisponível", arrow: "·", className: "bg-zinc-100 text-zinc-500" },
+  insufficient: { label: "Tendência indisponível", arrow: "·", className: "bg-zinc-100 text-zinc-600" },
 };
 
 export function TrendSummary({ trend, recordedDays }: { trend: Trend; recordedDays: number }) {

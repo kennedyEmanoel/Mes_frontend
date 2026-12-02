@@ -159,7 +159,7 @@ export function StepFormModal({
               htmlFor="target_quantity"
               className="block text-sm font-medium text-zinc-700"
             >
-              Quantidade alvo <span className="font-normal text-zinc-400">(opcional)</span>
+              Quantidade alvo <span className="font-normal text-zinc-500">(opcional)</span>
             </label>
             <input
               id="target_quantity"

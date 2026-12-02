@@ -14,7 +14,7 @@ export const STATUS_TEXT_CLASS: Record<EfficiencyStatus, string> = {
   "on-target": "text-green-600",
   "near-target": "text-amber-600",
   critical: "text-red-600",
-  "no-data": "text-zinc-400",
+  "no-data": "text-zinc-500",
 };
 
 /** Mesmas cores para textos sobre fundo escuro (rodapés, painéis de TV). */

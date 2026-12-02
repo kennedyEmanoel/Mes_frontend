@@ -147,7 +147,7 @@ export function ProductFormModal({
 
           <div>
             <label htmlFor="version" className="block text-sm font-medium text-zinc-700">
-              Versão <span className="font-normal text-zinc-400">(opcional)</span>
+              Versão <span className="font-normal text-zinc-500">(opcional)</span>
             </label>
             <input
               id="version"
@@ -162,7 +162,7 @@ export function ProductFormModal({
 
           <div>
             <label htmlFor="description" className="block text-sm font-medium text-zinc-700">
-              Descrição <span className="font-normal text-zinc-400">(opcional)</span>
+              Descrição <span className="font-normal text-zinc-500">(opcional)</span>
             </label>
             <textarea
               id="description"

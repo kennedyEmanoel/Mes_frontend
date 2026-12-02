@@ -40,7 +40,7 @@ export default function ProfilePage() {
   if (loading || !user) {
     return (
       <main className="flex flex-1 items-center justify-center px-4 py-16">
-        <p className="text-sm text-zinc-500">Carregando...</p>
+        <p className="text-sm text-zinc-600">Carregando...</p>
       </main>
     );
   }
@@ -49,27 +49,27 @@ export default function ProfilePage() {
     <main className="flex flex-1 items-center justify-center px-4 py-16">
       <div className="w-full max-w-sm rounded-lg border border-zinc-200 bg-white p-8 shadow-sm">
         <h1 className="text-xl font-semibold text-zinc-900">Meu perfil</h1>
-        <p className="mt-1 text-sm text-zinc-500">Dados da sua conta.</p>
+        <p className="mt-1 text-sm text-zinc-600">Dados da sua conta.</p>
 
         <dl className="mt-6 space-y-4">
           <div>
-            <dt className="text-xs font-medium uppercase text-zinc-400">Nome</dt>
+            <dt className="text-xs font-medium uppercase text-zinc-500">Nome</dt>
             <dd className="text-sm text-zinc-900">{user.name}</dd>
           </div>
           <div>
-            <dt className="text-xs font-medium uppercase text-zinc-400">Matricula</dt>
+            <dt className="text-xs font-medium uppercase text-zinc-500">Matricula</dt>
             <dd className="text-sm text-zinc-900">{user.registrationNumber}</dd>
           </div>
           <div>
-            <dt className="text-xs font-medium uppercase text-zinc-400">Perfil</dt>
+            <dt className="text-xs font-medium uppercase text-zinc-500">Perfil</dt>
             <dd className="text-sm text-zinc-900">{ROLE_LABELS[user.role]}</dd>
           </div>
           <div>
-            <dt className="text-xs font-medium uppercase text-zinc-400">E-mail</dt>
+            <dt className="text-xs font-medium uppercase text-zinc-500">E-mail</dt>
             <dd className="text-sm text-zinc-900">{user.email}</dd>
           </div>
           <div>
-            <dt className="text-xs font-medium uppercase text-zinc-400">Filial</dt>
+            <dt className="text-xs font-medium uppercase text-zinc-500">Filial</dt>
             <dd className="text-sm text-zinc-900">
               {user.branch ? user.branch.name : "-"}
             </dd>

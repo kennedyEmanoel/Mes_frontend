@@ -41,7 +41,7 @@ function ListCard({
             {total}
           </span>
         </div>
-        <p className="text-xs text-zinc-500">{subtitle}</p>
+        <p className="text-xs text-zinc-600">{subtitle}</p>
       </header>
 
       {total === 0 ? (
@@ -51,7 +51,7 @@ function ListCard({
       )}
 
       {total > shown && (
-        <p className="text-[11px] text-zinc-400">
+        <p className="text-[11px] text-zinc-500">
           Mostrando os {shown} piores de {total}.
         </p>
       )}
@@ -74,11 +74,11 @@ function CriticalItem({
     <li className="flex items-center justify-between gap-3 py-2">
       <div className="min-w-0">
         <p className="truncate text-sm font-semibold text-zinc-800">{title}</p>
-        <p className="text-xs text-zinc-500">{detail}</p>
+        <p className="text-xs text-zinc-600">{detail}</p>
       </div>
       <div className="shrink-0 text-right">
         <p className="text-sm font-bold tabular-nums text-red-600">{formatPct(efficiency)}</p>
-        <p className="text-[11px] tabular-nums text-zinc-400">{formatPoints(deviation)}</p>
+        <p className="text-[11px] tabular-nums text-zinc-500">{formatPoints(deviation)}</p>
       </div>
     </li>
   );

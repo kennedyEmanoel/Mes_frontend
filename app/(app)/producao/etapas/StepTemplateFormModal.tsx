@@ -119,7 +119,7 @@ export function StepTemplateFormModal({
 
           <div>
             <label htmlFor="description" className="block text-sm font-medium text-zinc-700">
-              Descrição <span className="font-normal text-zinc-400">(opcional)</span>
+              Descrição <span className="font-normal text-zinc-500">(opcional)</span>
             </label>
             <textarea
               id="description"

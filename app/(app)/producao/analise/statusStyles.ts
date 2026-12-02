@@ -33,8 +33,8 @@ export const STATUS_STYLE: Record<EfficiencyStatus, StatusStyle> = {
   "no-data": {
     hex: "#cbd5e1",
     background: "bg-zinc-50",
-    text: "text-zinc-400",
-    badge: "bg-zinc-100 text-zinc-500",
+    text: "text-zinc-500",
+    badge: "bg-zinc-100 text-zinc-600",
     label: "Sem registro",
   },
 };
@@ -46,7 +46,7 @@ export const CHART_COLOR = {
   trend: "#2563eb",
   reference: "#94a3b8",
   selected: "#18181b",
-  missingLabel: "#cbd5e1",
+  missingLabel: "#94a3b8",
   label: "#475569",
   grid: "#e2e8f0",
 };

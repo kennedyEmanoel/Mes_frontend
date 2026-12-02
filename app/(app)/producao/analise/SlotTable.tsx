@@ -5,7 +5,7 @@ import { formatNumber, formatPct, formatSigned, formatSlot } from "../../../lib/
 import { ProgressBar } from "./SummaryCards";
 import { STATUS_STYLE } from "./statusStyles";
 
-const HEADER = "px-3 py-2 text-right text-[10px] font-bold uppercase tracking-wide text-zinc-500";
+const HEADER = "px-3 py-2 text-right text-[10px] font-bold uppercase tracking-wide text-zinc-600";
 
 /** Meta horária × realizado por faixa no período; médias só dos dias com registro naquela faixa. */
 export function SlotTable({ slots }: { slots: readonly PerformanceSlot[] }) {
@@ -13,7 +13,7 @@ export function SlotTable({ slots }: { slots: readonly PerformanceSlot[] }) {
     <div className="flex flex-col gap-3 rounded-lg border border-zinc-200 bg-white p-4">
       <header>
         <h3 className="text-sm font-semibold text-zinc-900">Meta horária × realizado, por faixa</h3>
-        <p className="text-xs text-zinc-500">
+        <p className="text-xs text-zinc-600">
           Comparativo direto de cada faixa de horário em todo o período. As médias consideram só os
           dias com registro naquela faixa.
         </p>
@@ -40,7 +40,7 @@ export function SlotTable({ slots }: { slots: readonly PerformanceSlot[] }) {
               const style = STATUS_STYLE[s.status];
               const noData = s.recordedDays === 0;
               return (
-                <tr key={s.timeSlot} className={`border-t border-zinc-100 ${noData ? "text-zinc-300" : ""}`}>
+                <tr key={s.timeSlot} className={`border-t border-zinc-100 ${noData ? "text-zinc-400" : ""}`}>
                   <th scope="row" className="whitespace-nowrap px-3 py-2 text-left text-xs font-semibold">
                     {formatSlot(s.timeSlot)}
                   </th>

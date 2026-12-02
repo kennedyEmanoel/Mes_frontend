@@ -72,7 +72,7 @@ export default function AdminPage() {
   if (loading || !users || !currentRole) {
     return (
       <div className="flex flex-1 items-center justify-center px-4 py-16">
-        <p className="text-sm text-zinc-500">Carregando...</p>
+        <p className="text-sm text-zinc-600">Carregando...</p>
       </div>
     );
   }
@@ -84,7 +84,7 @@ export default function AdminPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-base font-semibold text-zinc-900">Usuários</h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-zinc-600">
             Lista de usuários cadastrados no sistema.
           </p>
         </div>
@@ -101,11 +101,11 @@ export default function AdminPage() {
         <table className="min-w-full divide-y divide-zinc-200 text-sm">
           <thead className="bg-zinc-50">
             <tr>
-              <th className="px-4 py-3 text-left font-medium text-zinc-500">Nome</th>
-              <th className="px-4 py-3 text-left font-medium text-zinc-500">E-mail</th>
-              <th className="px-4 py-3 text-left font-medium text-zinc-500">Perfil</th>
-              <th className="px-4 py-3 text-left font-medium text-zinc-500">Filial</th>
-              <th className="px-4 py-3 text-left font-medium text-zinc-500">Ações</th>
+              <th className="px-4 py-3 text-left font-medium text-zinc-600">Nome</th>
+              <th className="px-4 py-3 text-left font-medium text-zinc-600">E-mail</th>
+              <th className="px-4 py-3 text-left font-medium text-zinc-600">Perfil</th>
+              <th className="px-4 py-3 text-left font-medium text-zinc-600">Filial</th>
+              <th className="px-4 py-3 text-left font-medium text-zinc-600">Ações</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-100">
@@ -114,9 +114,9 @@ export default function AdminPage() {
               return (
                 <tr key={user.id}>
                   <td className="px-4 py-3 text-zinc-900">{user.name}</td>
-                  <td className="px-4 py-3 text-zinc-500">{user.email}</td>
-                  <td className="px-4 py-3 text-zinc-500">{ROLE_LABELS[user.role]}</td>
-                  <td className="px-4 py-3 text-zinc-500">
+                  <td className="px-4 py-3 text-zinc-600">{user.email}</td>
+                  <td className="px-4 py-3 text-zinc-600">{ROLE_LABELS[user.role]}</td>
+                  <td className="px-4 py-3 text-zinc-600">
                     {user.branch ? user.branch.name : "-"}
                   </td>
                   <td className="px-4 py-3">
@@ -165,7 +165,7 @@ export default function AdminPage() {
             Excluir <strong>{deletingUser.name}</strong>? Não há como desfazer.
           </p>
           {deletingUser.role === "operator" && (
-            <p className="mt-2 text-zinc-500">
+            <p className="mt-2 text-zinc-600">
               Ele sai das listas do controle de produção, mas os lançamentos dele continuam nos
               cartões e na análise.
             </p>

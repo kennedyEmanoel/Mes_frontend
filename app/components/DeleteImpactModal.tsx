@@ -88,7 +88,7 @@ export function DeleteImpactModal({
         <p className="mt-3 text-sm text-zinc-700">{question}</p>
 
         {!impact && !error && (
-          <p className="mt-3 text-sm text-zinc-500">Calculando o que será apagado...</p>
+          <p className="mt-3 text-sm text-zinc-600">Calculando o que será apagado...</p>
         )}
 
         {impact && lines.length > 0 && (
@@ -106,7 +106,7 @@ export function DeleteImpactModal({
         )}
 
         {impact && lines.length === 0 && (
-          <p className="mt-3 text-sm text-zinc-500">
+          <p className="mt-3 text-sm text-zinc-600">
             Nada mais depende deste cadastro. Esta ação não pode ser desfeita.
           </p>
         )}

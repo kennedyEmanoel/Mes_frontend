@@ -12,11 +12,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #ffffff;
-    --foreground: #ededed;
-  }
+/* O sistema só tem tema claro. Não volte a pôr um bloco "prefers-color-scheme: dark" aqui:
+   com o Windows em modo escuro ele deixava o texto herdado quase branco sobre fundo branco. */
+:root {
+  color-scheme: light;
 }
 
 body {

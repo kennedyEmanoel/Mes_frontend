@@ -136,7 +136,7 @@ export default function OrdemDeProducaoDetailPage() {
       <div>
         <Breadcrumb items={breadcrumbItems} />
         <div className="flex flex-1 items-center justify-center px-4 py-16">
-          <p className="text-sm text-zinc-500">Carregando...</p>
+          <p className="text-sm text-zinc-600">Carregando...</p>
         </div>
       </div>
     );
@@ -155,19 +155,19 @@ export default function OrdemDeProducaoDetailPage() {
         <h1 className="text-base font-semibold text-zinc-900">{order.opNumber}</h1>
         <dl className="mt-2 grid grid-cols-2 gap-x-8 gap-y-1 text-sm sm:grid-cols-4">
           <div>
-            <dt className="text-xs uppercase text-zinc-400">Produto</dt>
+            <dt className="text-xs uppercase text-zinc-500">Produto</dt>
             <dd className="text-zinc-700">{order.product.commercialName}</dd>
           </div>
           <div>
-            <dt className="text-xs uppercase text-zinc-400">Filial</dt>
+            <dt className="text-xs uppercase text-zinc-500">Filial</dt>
             <dd className="text-zinc-700">{order.branch.name}</dd>
           </div>
           <div>
-            <dt className="text-xs uppercase text-zinc-400">Qtd. alvo</dt>
+            <dt className="text-xs uppercase text-zinc-500">Qtd. alvo</dt>
             <dd className="text-zinc-700">{order.targetQuantity}</dd>
           </div>
           <div>
-            <dt className="text-xs uppercase text-zinc-400">Status</dt>
+            <dt className="text-xs uppercase text-zinc-500">Status</dt>
             <dd className="text-zinc-700">{order.status}</dd>
           </div>
         </dl>
@@ -189,31 +189,31 @@ export default function OrdemDeProducaoDetailPage() {
           <table className="min-w-full divide-y divide-zinc-200 text-sm">
             <thead className="bg-zinc-50">
               <tr>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Ordem</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Nome</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Qtd. alvo</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Operadores</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Ordem</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Nome</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Qtd. alvo</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Operadores</th>
                 {canManage && (
-                  <th className="px-4 py-3 text-left font-medium text-zinc-500">Ações</th>
+                  <th className="px-4 py-3 text-left font-medium text-zinc-600">Ações</th>
                 )}
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-100">
               {steps.length === 0 && (
                 <tr>
-                  <td colSpan={canManage ? 5 : 4} className="px-4 py-6 text-center text-zinc-400">
+                  <td colSpan={canManage ? 5 : 4} className="px-4 py-6 text-center text-zinc-500">
                     Nenhuma etapa cadastrada.
                   </td>
                 </tr>
               )}
               {steps.map((step) => (
                 <tr key={step.id}>
-                  <td className="px-4 py-3 text-zinc-500">{step.orderIndex}</td>
+                  <td className="px-4 py-3 text-zinc-600">{step.orderIndex}</td>
                   <td className="px-4 py-3 text-zinc-900">{step.stepTemplate.name}</td>
-                  <td className="px-4 py-3 text-zinc-500">{step.targetQuantity}</td>
+                  <td className="px-4 py-3 text-zinc-600">{step.targetQuantity}</td>
                   <td className="px-4 py-3">
                     {step.assignments.length === 0 ? (
-                      <span className="text-zinc-400">-</span>
+                      <span className="text-zinc-500">-</span>
                     ) : (
                       <div className="flex flex-wrap gap-1">
                         {step.assignments.map((assignment) => (

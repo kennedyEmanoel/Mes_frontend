@@ -65,7 +65,7 @@ function MockWindow({
         className={`flex items-center gap-2 px-4 py-2.5 ${dark ? "bg-zinc-900" : "bg-zinc-900"}`}
       >
         <span className="text-xs font-bold text-white">
-          Prodution<span className="text-emerald-400">MES</span>
+          Production <span className="text-emerald-400">Metrics</span>
         </span>
         <span className="truncate text-xs text-zinc-400">· {title}</span>
       </div>
@@ -255,9 +255,6 @@ function KpiStrip() {
   );
 }
 
-// --- Seções ---
-
-/** Bloco de destaque: cartão com a frase principal sobreposto a uma ilustração da tela. */
 function Highlight({
   title,
   text,
@@ -307,7 +304,7 @@ const FEATURES = [
     icon: <path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h5" />,
   },
   {
-    title: "Painéis de TV",
+    title: "Painéis",
     text: "Visão detalhada e geral da linha em tela cheia, atualizada sozinha a cada 30 segundos.",
     icon: <path d="M3 4h18v12H3zM8 20h8M12 16v4" />,
   },
@@ -348,10 +345,6 @@ const STEPS = [
     title: "Lance hora a hora",
     text: "Meta e realizado de cada faixa, direto na grade.",
   },
-  {
-    title: "Acompanhe e analise",
-    text: "Painéis de TV ao vivo e análise com exportação.",
-  },
 ];
 
 export default function LandingPage() {
@@ -363,7 +356,7 @@ export default function LandingPage() {
             href="/"
             className="text-xl font-extrabold tracking-tight text-zinc-900"
           >
-            Prodution<span className="text-emerald-600">MES</span>
+            Production <span className="text-emerald-600">Metrics</span>
           </Link>
           <nav className="hidden items-center gap-7 text-sm text-zinc-600 md:flex">
             <a href="#inicio" className="hover:text-zinc-900">
@@ -402,9 +395,8 @@ export default function LandingPage() {
               <span className="text-emerald-600">à vista</span> de toda a fábrica
             </h1>
             <p className="mt-6 max-w-xl text-lg text-zinc-600">
-              O ProdutionMES troca o quadro de papel por dados: o líder lança
-              meta e realizado de cada operador, a linha acompanha nos painéis
-              de TV e a gestão enxerga onde está a perda.
+              O Production Metrics troca o quadro de papel por dados: o líder lança
+              meta e realizado de cada operador, a linha acompanha nos painéis e a gestão enxerga onde está a perda.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -428,8 +420,8 @@ export default function LandingPage() {
 
         <div id="destaques" className="scroll-mt-20">
           <Highlight
-            title="Painéis de TV que mostram a linha em tempo real."
-            text="Coloque o painel numa TV perto da linha: cada etapa mostra o realizado contra a meta da faixa atual, com cores que qualquer um entende de longe. Atualiza sozinho, sem ninguém mexer."
+            title="Painéis que mostram a linha em tempo real."
+            text="Coloque o painel numa TV perto da linha de produção: cada etapa mostra o realizado contra a meta da faixa atual, com cores que qualquer um entende de longe com atualização automática a cada 30 segundos."
             visual={<TvPanelMock />}
           />
           <Highlight
@@ -509,9 +501,6 @@ export default function LandingPage() {
               <h2 className="text-2xl font-semibold text-white md:text-3xl">
                 Pronto para acompanhar sua produção?
               </h2>
-              <p className="mt-1 text-emerald-50">
-                Entre com sua conta ou peça acesso ao gestor da sua filial.
-              </p>
             </div>
             <div className="flex gap-3">
               <Link
@@ -534,7 +523,7 @@ export default function LandingPage() {
       <footer className="border-t border-zinc-200">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-6 py-6 text-sm text-zinc-500">
           <span className="font-bold text-zinc-700">
-            Prodution<span className="text-emerald-600">MES</span>
+            Production <span className="text-emerald-600">Metrics</span>
           </span>
           <span>Controle de produção hora a hora</span>
         </div>

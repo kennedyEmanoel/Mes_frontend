@@ -56,7 +56,7 @@ export default function FiliaisPage() {
   if (!role || loading) {
     return (
       <div className="flex flex-1 items-center justify-center px-4 py-16">
-        <p className="text-sm text-zinc-500">Carregando...</p>
+        <p className="text-sm text-zinc-600">Carregando...</p>
       </div>
     );
   }
@@ -68,7 +68,7 @@ export default function FiliaisPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-base font-semibold text-zinc-900">Filiais</h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-zinc-600">
             {role === "manager"
               ? "Você cuida da sua filial e das filiais que criar."
               : "Usuários, operadores, ordens e cartões de produção pertencem a uma filial."}
@@ -93,14 +93,14 @@ export default function FiliaisPage() {
         <table className="min-w-full divide-y divide-zinc-200 text-sm">
           <thead className="bg-zinc-50">
             <tr>
-              <th className="px-4 py-3 text-left font-medium text-zinc-500">Nome</th>
-              <th className="w-40 px-4 py-3 text-left font-medium text-zinc-500">Ações</th>
+              <th className="px-4 py-3 text-left font-medium text-zinc-600">Nome</th>
+              <th className="w-40 px-4 py-3 text-left font-medium text-zinc-600">Ações</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-100">
             {branches.length === 0 ? (
               <tr>
-                <td colSpan={2} className="px-4 py-6 text-center text-zinc-500">
+                <td colSpan={2} className="px-4 py-6 text-center text-zinc-600">
                   Nenhuma filial cadastrada ainda. Use &quot;Nova filial&quot; para começar.
                 </td>
               </tr>
@@ -153,7 +153,7 @@ export default function FiliaisPage() {
           <p>
             Excluir a filial <strong>{deleting.name}</strong>?
           </p>
-          <p className="mt-2 text-zinc-500">
+          <p className="mt-2 text-zinc-600">
             Só é possível excluir uma filial vazia: sem usuários, operadores, ordens ou cartões de
             produção.
           </p>

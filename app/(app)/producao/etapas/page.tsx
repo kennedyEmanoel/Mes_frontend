@@ -58,7 +58,7 @@ export default function EtapasPage() {
         <div className="mt-6 flex items-center justify-between">
           <div>
             <h1 className="text-base font-semibold text-zinc-900">Etapas</h1>
-            <p className="mt-1 text-sm text-zinc-500">
+            <p className="mt-1 text-sm text-zinc-600">
               Etapas do processo e suas variações (ex.: Soldagem → Cabos, Retrabalho). A ordem
               de cadastro é a ordem de exibição.
             </p>
@@ -90,12 +90,12 @@ export default function EtapasPage() {
             <thead className="bg-zinc-50">
               <tr>
                 <th className="w-10 px-2 py-3" />
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Nome</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Descrição</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Variações</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Status</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Nome</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Descrição</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Variações</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Status</th>
                 {registry.canManage && (
-                  <th className="px-4 py-3 text-left font-medium text-zinc-500">Ações</th>
+                  <th className="px-4 py-3 text-left font-medium text-zinc-600">Ações</th>
                 )}
               </tr>
             </thead>
@@ -115,14 +115,14 @@ export default function EtapasPage() {
                 const activeVariations = stepTemplate.variations.filter((v) => v.active);
                 return (
                   <Fragment key={stepTemplate.id}>
-                    <tr className={stepTemplate.active ? "" : "text-zinc-400"}>
+                    <tr className={stepTemplate.active ? "" : "text-zinc-500"}>
                       <td className="px-2 py-3 text-center">
                         <button
                           type="button"
                           onClick={() => toggleExpanded(stepTemplate.id)}
                           aria-label={isExpanded ? "Recolher variações" : "Ver variações"}
                           aria-expanded={isExpanded}
-                          className="h-6 w-6 rounded-md text-zinc-500 hover:bg-zinc-100"
+                          className="h-6 w-6 rounded-md text-zinc-600 hover:bg-zinc-100"
                         >
                           <span
                             className={`inline-block transition-transform ${isExpanded ? "rotate-90" : ""}`}
@@ -132,10 +132,10 @@ export default function EtapasPage() {
                         </button>
                       </td>
                       <td className="px-4 py-3 font-medium">{stepTemplate.name}</td>
-                      <td className="max-w-xs truncate px-4 py-3 text-zinc-500">
+                      <td className="max-w-xs truncate px-4 py-3 text-zinc-600">
                         {stepTemplate.description ?? "-"}
                       </td>
-                      <td className="px-4 py-3 text-zinc-500">
+                      <td className="px-4 py-3 text-zinc-600">
                         {activeVariations.length > 0
                           ? activeVariations.map((v) => v.name).join(", ")
                           : "-"}

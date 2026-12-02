@@ -68,7 +68,7 @@ function Section({
     <section className="flex flex-col gap-4">
       <header className="border-b border-zinc-200 pb-2">
         <h2 className="text-base font-semibold text-zinc-900">{title}</h2>
-        <p className="text-sm text-zinc-500">{description}</p>
+        <p className="text-sm text-zinc-600">{description}</p>
       </header>
       {children}
     </section>
@@ -79,7 +79,7 @@ function EmptyState({ title, text, action }: { title: string; text?: ReactNode; 
   return (
     <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-zinc-300 bg-white px-6 py-12 text-center">
       <p className="text-sm font-semibold text-zinc-700">{title}</p>
-      {text && <div className="max-w-xl text-sm text-zinc-500">{text}</div>}
+      {text && <div className="max-w-xl text-sm text-zinc-600">{text}</div>}
       {action && <div className="mt-2">{action}</div>}
     </div>
   );
@@ -220,7 +220,7 @@ export default function AnalisePage() {
       <div>
         {BREADCRUMB}
         <div className="flex flex-1 items-center justify-center px-4 py-16">
-          <p className="text-sm text-zinc-500">Carregando...</p>
+          <p className="text-sm text-zinc-600">Carregando...</p>
         </div>
       </div>
     );
@@ -238,7 +238,7 @@ export default function AnalisePage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="text-base font-semibold text-zinc-900">Análise de desempenho</h1>
-            <p className="mt-1 text-sm text-zinc-500">
+            <p className="mt-1 text-sm text-zinc-600">
               Eficiência de um operador num produto e etapa, a partir dos registros hora a hora.
             </p>
           </div>
@@ -278,7 +278,7 @@ export default function AnalisePage() {
           {loadError && <Alert text={loadError} />}
           {error && <Alert text={error} />}
 
-          {!options && !loadError && <p className="text-sm text-zinc-400">Carregando...</p>}
+          {!options && !loadError && <p className="text-sm text-zinc-500">Carregando...</p>}
 
           {options && options.length === 0 && (
             <EmptyState
@@ -292,7 +292,7 @@ export default function AnalisePage() {
           )}
 
           {loading && !data && !periodError && (
-            <p className="text-sm text-zinc-400">Carregando análise...</p>
+            <p className="text-sm text-zinc-500">Carregando análise...</p>
           )}
 
           {data && data.overall.recordedSlots === 0 && (
@@ -322,14 +322,14 @@ export default function AnalisePage() {
               <header className="flex flex-wrap items-end justify-between gap-2">
                 <div>
                   <p className="text-2xl font-extrabold text-zinc-900">{filter.operator}</p>
-                  <p className="text-sm text-zinc-500">
+                  <p className="text-sm text-zinc-600">
                     {filter.stepTemplate}
                     {variationText} · {filter.product} · {formatPeriod(filter.start, filter.end)} (
                     {plural(filter.periodDays, "dia", "dias")})
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  {loading && <span className="text-xs text-zinc-400">Atualizando...</span>}
+                  {loading && <span className="text-xs text-zinc-500">Atualizando...</span>}
                   <ExportButtons data={data} chartsRef={reportRef} disabled={loading} />
                 </div>
               </header>

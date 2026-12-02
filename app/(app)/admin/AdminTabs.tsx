@@ -24,7 +24,7 @@ export function AdminTabs({ role }: { role: UserRole }) {
           className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
             tab.active
               ? "border-emerald-600 text-emerald-700"
-              : "border-transparent text-zinc-500 hover:text-zinc-800"
+              : "border-transparent text-zinc-600 hover:text-zinc-800"
           }`}
         >
           {tab.label}

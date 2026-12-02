@@ -653,6 +653,47 @@ export function fetchDashboard(search: string, token: string): Promise<Dashboard
   return authGet(`/dashboard${search}`, token);
 }
 
+// --- Resumo da tela inicial ---
+
+export interface Totals {
+  produced: number;
+  target: number;
+  /** null quando não há meta (nada registrado). */
+  efficiency: number | null;
+}
+
+export interface OperatorPerformance extends Totals {
+  operatorId: number;
+  name: string;
+}
+
+export interface StepBelowTarget extends Totals {
+  cardId: number;
+  label: string;
+  product: string;
+}
+
+export interface HomeSummary {
+  date: string;
+  today: Totals;
+  /** Último dia com produção antes de `date` (pula fim de semana e dias sem registro). */
+  previousDay: (Totals & { date: string }) | null;
+  month: Totals & { start: string; end: string };
+  week: { start: string; end: string };
+  operators: {
+    registered: number;
+    criticalToday: OperatorPerformance[];
+    criticalWeek: OperatorPerformance[];
+    top: OperatorPerformance[];
+    bottom: OperatorPerformance[];
+  };
+  stepsBelowTarget: StepBelowTarget[];
+}
+
+export function fetchHomeSummary(search: string, token: string): Promise<HomeSummary> {
+  return authGet(`/dashboard/summary${search}`, token);
+}
+
 // --- Performance (análise de desempenho) ---
 // Tipos da resposta em app/lib/performance.ts.
 

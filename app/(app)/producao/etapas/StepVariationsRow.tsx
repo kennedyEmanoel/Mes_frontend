@@ -73,12 +73,12 @@ export function StepVariationsRow({
 
   return (
     <div className="space-y-3">
-      <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+      <p className="text-xs font-medium uppercase tracking-wide text-zinc-600">
         Variações de {stepTemplate.name}
       </p>
 
       {stepTemplate.variations.length === 0 ? (
-        <p className="text-sm text-zinc-400">
+        <p className="text-sm text-zinc-500">
           Esta etapa não tem variações. Ela é usada diretamente nos cartões de produção.
         </p>
       ) : (
@@ -86,7 +86,7 @@ export function StepVariationsRow({
           {stepTemplate.variations.map((variation) => (
             <li
               key={variation.id}
-              className={`flex items-center gap-3 px-3 py-2 ${variation.active ? "" : "text-zinc-400"}`}
+              className={`flex items-center gap-3 px-3 py-2 ${variation.active ? "" : "text-zinc-500"}`}
             >
               {editingId === variation.id ? (
                 <form

@@ -175,7 +175,7 @@ export function UserFormModal({
 
           <div>
             <label htmlFor="password" className="block text-sm font-medium text-zinc-700">
-              Senha {editingUser && <span className="font-normal text-zinc-400">(opcional)</span>}
+              Senha {editingUser && <span className="font-normal text-zinc-500">(opcional)</span>}
             </label>
             <input
               id="password"

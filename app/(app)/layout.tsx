@@ -77,8 +77,8 @@ function navFor(role: UserRole): NavGroup[] {
       { label: "Ordens de produção", href: "/producao/ordem-de-producao/gestao" },
       { label: "Produtos", href: "/producao/produtos" },
       { label: "Etapas", href: "/producao/etapas" },
-      { label: "Painel detalhado (TV)", href: "/painel/detalhado" },
-      { label: "Painel geral (TV)", href: "/painel/geral" },
+      { label: "Painel detalhado", href: "/painel/detalhado" },
+      { label: "Painel geral", href: "/painel/geral" },
     ],
   });
 
@@ -107,7 +107,7 @@ function activeHref(pathname: string, groups: NavGroup[]): string | null {
   );
 }
 
-const SIDEBAR_KEY = "produtionmes:sidebar-hidden";
+const SIDEBAR_KEY = "production-metrics:sidebar-hidden";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -154,7 +154,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   if (loading || !user) {
     return (
       <main className="flex flex-1 items-center justify-center px-4 py-16">
-        <p className="text-sm text-zinc-500">Carregando...</p>
+        <p className="text-sm text-zinc-600">Carregando...</p>
       </main>
     );
   }
@@ -167,7 +167,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       {!sidebarHidden && (
         <aside className="flex w-60 shrink-0 flex-col bg-emerald-950 text-emerald-100">
           <Link href="/home" className="px-5 py-4 text-lg font-extrabold tracking-tight text-white">
-            Prodution<span className="text-emerald-400">MES</span>
+            Production <span className="text-emerald-400">Metrics</span>
           </Link>
 
           <nav className="flex flex-1 flex-col gap-1 px-3 pb-4">
@@ -251,7 +251,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </button>
             {sidebarHidden && (
               <span className="text-base font-extrabold tracking-tight text-zinc-900">
-                Prodution<span className="text-emerald-600">MES</span>
+                Production <span className="text-emerald-600">Metrics</span>
               </span>
             )}
           </div>
@@ -259,7 +259,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <Link href="/profile" className="flex items-center gap-3">
             <div className="text-right">
               <p className="text-sm font-semibold text-zinc-900">{user.name}</p>
-              <p className="text-xs text-zinc-500">{ROLE_LABELS[user.role]}</p>
+              <p className="text-xs text-zinc-600">{ROLE_LABELS[user.role]}</p>
             </div>
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
               <Icon size={20}>{ICONS.user}</Icon>

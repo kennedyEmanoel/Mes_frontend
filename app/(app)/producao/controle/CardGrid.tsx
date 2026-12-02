@@ -403,9 +403,9 @@ export function CardGrid({
 
       <div className="overflow-x-auto rounded-b-lg border border-zinc-200 bg-white">
         {timeSlots === null ? (
-          <p className="px-4 py-8 text-center text-sm text-zinc-400">Carregando a grade...</p>
+          <p className="px-4 py-8 text-center text-sm text-zinc-500">Carregando a grade...</p>
         ) : rows.length === 0 ? (
-          <p className="px-4 py-8 text-center text-sm text-zinc-500">
+          <p className="px-4 py-8 text-center text-sm text-zinc-600">
             Não há faixas de horário na grade para {day.weekday}. Para lançar produção neste dia,
             cadastre faixas para este dia da semana.
           </p>
@@ -446,7 +446,7 @@ export function CardGrid({
                   % ating.
                 </th>
               </tr>
-              <tr className="bg-zinc-100 text-zinc-500">
+              <tr className="bg-zinc-100 text-zinc-600">
                 {card.operators.map((operator) => (
                   <Fragment key={operator.id}>
                     <th className="border-l border-zinc-200 px-2 py-1 font-medium">Meta</th>
@@ -471,7 +471,7 @@ export function CardGrid({
                     <td className="whitespace-nowrap border-r-2 border-zinc-200 bg-zinc-50 px-3 py-1.5 font-medium text-zinc-700">
                       {label}
                       {!inGrid && (
-                        <span className="block text-[10px] font-normal text-zinc-400">
+                        <span className="block text-[10px] font-normal text-zinc-500">
                           fora da grade
                         </span>
                       )}
@@ -527,7 +527,7 @@ export function CardGrid({
                           </td>
                           <td
                             className={`px-1 py-1 text-center font-semibold ${
-                              record || isDraft ? balanceClass(balance) : "text-zinc-300"
+                              record || isDraft ? balanceClass(balance) : "text-zinc-400"
                             } ${cellBg}`}
                           >
                             {record || isDraft ? formatBalance(balance) : "—"}
@@ -548,7 +548,7 @@ export function CardGrid({
                                     justSaved.has(key)
                                       ? "bg-green-600 text-white"
                                       : targetInvalid
-                                        ? "bg-zinc-200 text-zinc-400"
+                                        ? "bg-zinc-200 text-zinc-500"
                                         : isDraft
                                           ? "bg-emerald-600 text-white hover:bg-emerald-700"
                                           : "bg-zinc-200 text-zinc-700 hover:bg-zinc-300"
@@ -607,7 +607,7 @@ export function CardGrid({
       </div>
 
       {card.operators.length === 0 && canEdit && (
-        <p className="mt-3 text-sm text-zinc-500">
+        <p className="mt-3 text-sm text-zinc-600">
           {branchOperators.length === 0
             ? "Esta filial ainda não tem operadores. Cadastre na tela Admin os usuários com cargo Operador desta filial; eles aparecem aqui para serem escalados."
             : 'Nenhum operador neste cartão ainda. Escolha um operador acima e clique em "Adicionar" para começar a lançar.'}
@@ -629,7 +629,7 @@ export function CardGrid({
                 Não há como desfazer.
               </div>
             ) : (
-              <p className="mt-3 text-sm text-zinc-500">Ele ainda não tem registros neste cartão.</p>
+              <p className="mt-3 text-sm text-zinc-600">Ele ainda não tem registros neste cartão.</p>
             )}
             {removingDrafts > 0 && (
               <p className="mt-3 text-sm text-amber-700">

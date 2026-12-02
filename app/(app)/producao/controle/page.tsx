@@ -245,7 +245,7 @@ export default function ControlePage() {
       <div>
         {BREADCRUMB}
         <div className="flex flex-1 items-center justify-center px-4 py-16">
-          <p className="text-sm text-zinc-500">Carregando...</p>
+          <p className="text-sm text-zinc-600">Carregando...</p>
         </div>
       </div>
     );
@@ -261,7 +261,7 @@ export default function ControlePage() {
 
       <div className="px-6 py-6">
         <h1 className="text-base font-semibold text-zinc-900">Controle de produção</h1>
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="mt-1 text-sm text-zinc-600">
           Lance a meta e o realizado de cada operador, faixa a faixa, nos cartões do dia.
         </p>
 
@@ -309,7 +309,7 @@ export default function ControlePage() {
         )}
 
         {cardLoading ? (
-          <p className="mt-6 text-sm text-zinc-500">Carregando o cartão...</p>
+          <p className="mt-6 text-sm text-zinc-600">Carregando o cartão...</p>
         ) : card ? (
           <CardGrid
             key={cardSession}

@@ -208,7 +208,7 @@ export function ProductionOrderFormModal({
               value={form.branch_id}
               onChange={(e) => updateField("branch_id", e.target.value)}
               disabled={!canChooseBranch}
-              className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:bg-zinc-100 disabled:text-zinc-500"
+              className="mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:bg-zinc-100 disabled:text-zinc-600"
             >
               <option value="">Selecione a filial</option>
               {branches.map((branch) => (
@@ -225,7 +225,7 @@ export function ProductionOrderFormModal({
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label htmlFor="start_date" className="block text-sm font-medium text-zinc-700">
-                Início <span className="font-normal text-zinc-400">(opcional)</span>
+                Início <span className="font-normal text-zinc-500">(opcional)</span>
               </label>
               <input
                 id="start_date"
@@ -240,7 +240,7 @@ export function ProductionOrderFormModal({
                 htmlFor="estimated_end_date"
                 className="block text-sm font-medium text-zinc-700"
               >
-                Previsão fim <span className="font-normal text-zinc-400">(opcional)</span>
+                Previsão fim <span className="font-normal text-zinc-500">(opcional)</span>
               </label>
               <input
                 id="estimated_end_date"

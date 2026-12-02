@@ -23,7 +23,7 @@ export function RegistryTabs() {
             className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
               isActive
                 ? "border-emerald-600 text-emerald-700"
-                : "border-transparent text-zinc-500 hover:text-zinc-700"
+                : "border-transparent text-zinc-600 hover:text-zinc-700"
             }`}
           >
             {tab.label}
@@ -99,7 +99,7 @@ export function StatusBadge({ active }: { active: boolean }) {
       Ativo
     </span>
   ) : (
-    <span className="inline-flex items-center rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-500">
+    <span className="inline-flex items-center rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-600">
       Inativo
     </span>
   );
@@ -164,7 +164,7 @@ export function RegistryEmptyRow({
 }) {
   return (
     <tr>
-      <td colSpan={colSpan} className="px-4 py-8 text-center text-sm text-zinc-400">
+      <td colSpan={colSpan} className="px-4 py-8 text-center text-sm text-zinc-500">
         {message}
       </td>
     </tr>
@@ -176,7 +176,7 @@ export function RegistryLoading({ breadcrumb }: { breadcrumb: React.ReactNode })
     <div>
       {breadcrumb}
       <div className="flex flex-1 items-center justify-center px-4 py-16">
-        <p className="text-sm text-zinc-500">Carregando...</p>
+        <p className="text-sm text-zinc-600">Carregando...</p>
       </div>
     </div>
   );

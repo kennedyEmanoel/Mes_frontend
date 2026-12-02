@@ -44,7 +44,7 @@ const toVariation = (text: string): VariationFilter =>
 function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={htmlFor} className="text-xs font-medium text-zinc-500">
+      <label htmlFor={htmlFor} className="text-xs font-medium text-zinc-600">
         {label}
       </label>
       {children}
@@ -162,7 +162,7 @@ export function AnalysisFilters({
               onChange={(e) => onPeriod({ ...period, start: e.target.value })}
               className={FIELD_CLASS}
             />
-            <span className="text-xs text-zinc-400">até</span>
+            <span className="text-xs text-zinc-500">até</span>
             <input
               type="date"
               aria-label="Data final"

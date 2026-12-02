@@ -37,11 +37,11 @@ export function DayLists({
   return (
     <div className="mt-6 space-y-6">
       <section>
-        <h2 className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+        <h2 className="text-xs font-medium uppercase tracking-wide text-zinc-600">
           Dias com registro
         </h2>
         {days.length === 0 ? (
-          <p className="mt-2 text-sm text-zinc-400">
+          <p className="mt-2 text-sm text-zinc-500">
             {loading
               ? "Carregando..."
               : 'Ainda não há cartões. Escolha os filtros acima e clique em "Abrir / Criar".'}
@@ -61,9 +61,9 @@ export function DayLists({
                     isSelected ? "border-emerald-600 ring-1 ring-emerald-600" : "border-zinc-200"
                   }`}
                 >
-                  <p className="text-xs font-medium uppercase text-zinc-500">{label.weekday}</p>
+                  <p className="text-xs font-medium uppercase text-zinc-600">{label.weekday}</p>
                   <p className="text-base font-semibold text-zinc-900">{label.short}</p>
-                  <p className="text-xs text-zinc-500">{plural(day.cards, "cartão", "cartões")}</p>
+                  <p className="text-xs text-zinc-600">{plural(day.cards, "cartão", "cartões")}</p>
                   <p className={`text-sm font-semibold ${STATUS_TEXT_CLASS[efficiencyStatus(dayEff)]}`}>
                     {formatPercent(dayEff)}
                   </p>
@@ -76,11 +76,11 @@ export function DayLists({
 
       <section>
         <div className="flex flex-wrap items-baseline gap-3">
-          <h2 className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+          <h2 className="text-xs font-medium uppercase tracking-wide text-zinc-600">
             Cartões de {selected.weekday} {selected.short}
           </h2>
           {cards.length > 0 && (
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-zinc-600">
               {plural(cards.length, "cartão", "cartões")} · {totalProduced} de {totalTarget}{" "}
               <span className={`font-semibold ${STATUS_TEXT_CLASS[efficiencyStatus(dayEfficiency)]}`}>
                 {formatPercent(dayEfficiency, 1)}
@@ -90,9 +90,9 @@ export function DayLists({
         </div>
 
         {loading ? (
-          <p className="mt-2 text-sm text-zinc-400">Carregando...</p>
+          <p className="mt-2 text-sm text-zinc-500">Carregando...</p>
         ) : cards.length === 0 ? (
-          <p className="mt-2 text-sm text-zinc-400">
+          <p className="mt-2 text-sm text-zinc-500">
             Nenhum cartão neste dia. Escolha produto e etapa acima e clique em &quot;Abrir /
             Criar&quot; para começar um novo.
           </p>

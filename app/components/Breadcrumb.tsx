@@ -42,8 +42,8 @@ export interface BreadcrumbItem {
 
 export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav className="flex items-center gap-2 border-b border-zinc-200 px-6 py-4 text-sm text-zinc-500">
-      <Link href="/home" className="text-zinc-400 hover:text-emerald-700">
+    <nav className="flex items-center gap-2 border-b border-zinc-200 px-6 py-4 text-sm text-zinc-600">
+      <Link href="/home" className="text-zinc-500 hover:text-emerald-700">
         <HomeIcon />
       </Link>
       {items.map((item, index) => {

@@ -98,11 +98,11 @@ export default function RegisterPage() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-6 px-4 py-16">
       <Link href="/" className="text-2xl font-extrabold tracking-tight text-zinc-900">
-        Prodution<span className="text-emerald-600">MES</span>
+        Production <span className="text-emerald-600">Metrics</span>
       </Link>
       <div className="w-full max-w-sm rounded-lg border border-zinc-200 bg-white p-8 shadow-sm">
         <h1 className="text-xl font-semibold text-zinc-900">Criar conta</h1>
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="mt-1 text-sm text-zinc-600">
           Cadastre-se para acessar o sistema.
         </p>
 
@@ -193,7 +193,7 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-zinc-500">
+        <p className="mt-6 text-center text-sm text-zinc-600">
           Já tem uma conta?{" "}
           <Link href="/login" className="font-medium text-zinc-900 underline">
             Entrar

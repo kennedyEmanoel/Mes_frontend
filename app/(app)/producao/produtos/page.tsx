@@ -44,7 +44,7 @@ export default function ProdutosPage() {
         <div className="mt-6 flex items-center justify-between">
           <div>
             <h1 className="text-base font-semibold text-zinc-900">Produtos</h1>
-            <p className="mt-1 text-sm text-zinc-500">
+            <p className="mt-1 text-sm text-zinc-600">
               Produtos fabricados, usados nos cartões e nas ordens de produção.
             </p>
           </div>
@@ -74,13 +74,13 @@ export default function ProdutosPage() {
           <table className="min-w-full divide-y divide-zinc-200 text-sm">
             <thead className="bg-zinc-50">
               <tr>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">SKU</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Nome comercial</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Versão</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Descrição</th>
-                <th className="px-4 py-3 text-left font-medium text-zinc-500">Status</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">SKU</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Nome comercial</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Versão</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Descrição</th>
+                <th className="px-4 py-3 text-left font-medium text-zinc-600">Status</th>
                 {registry.canManage && (
-                  <th className="px-4 py-3 text-left font-medium text-zinc-500">Ações</th>
+                  <th className="px-4 py-3 text-left font-medium text-zinc-600">Ações</th>
                 )}
               </tr>
             </thead>
@@ -96,11 +96,11 @@ export default function ProdutosPage() {
                 />
               )}
               {registry.visible.map((product) => (
-                <tr key={product.id} className={product.active ? "" : "text-zinc-400"}>
+                <tr key={product.id} className={product.active ? "" : "text-zinc-500"}>
                   <td className="px-4 py-3">{product.sku}</td>
                   <td className="px-4 py-3 font-medium">{product.commercialName}</td>
-                  <td className="px-4 py-3 text-zinc-500">{product.version ?? "-"}</td>
-                  <td className="max-w-xs truncate px-4 py-3 text-zinc-500">
+                  <td className="px-4 py-3 text-zinc-600">{product.version ?? "-"}</td>
+                  <td className="max-w-xs truncate px-4 py-3 text-zinc-600">
                     {product.description ?? "-"}
                   </td>
                   <td className="px-4 py-3">

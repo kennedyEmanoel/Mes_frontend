@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ProdutionMES",
+  title: "Production Metrics",
   description:
     "Controle de produção hora a hora: lançamentos por faixa de horário, painéis de TV e análise de desempenho.",
 };

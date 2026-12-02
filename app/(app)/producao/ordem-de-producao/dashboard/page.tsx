@@ -11,7 +11,7 @@ export default function DashboardPage() {
         ]}
       />
       <div className="flex flex-1 items-center justify-center px-4 py-16">
-        <h1 className="text-lg font-medium text-zinc-500">Em construção</h1>
+        <h1 className="text-lg font-medium text-zinc-600">Em construção</h1>
       </div>
     </div>
   );
